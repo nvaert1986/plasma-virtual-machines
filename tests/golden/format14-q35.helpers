@@ -1,0 +1,34 @@
+# share0 (virtiofsd) daemonizes=no ready=/run/user/1000/plasma-virtual-machines/golden/share0.sock log=
+/usr/libexec/virtiofsd
+--socket-path
+/run/user/1000/plasma-virtual-machines/golden/share0.sock
+--shared-dir
+/home/user/My work, new
+--sandbox
+namespace
+--translate-uid
+squash-guest:0:1000:4294967295
+--translate-gid
+squash-guest:0:1000:4294967295
+--migration-on-error
+guest-error
+# share1 (virtiofsd) daemonizes=no ready=/run/user/1000/plasma-virtual-machines/golden/share1.sock log=
+/usr/libexec/virtiofsd
+--socket-path
+/run/user/1000/plasma-virtual-machines/golden/share1.sock
+--shared-dir
+/srv/music
+--sandbox
+namespace
+--translate-uid
+squash-guest:0:1000:4294967295
+--translate-gid
+squash-guest:0:1000:4294967295
+--migration-on-error
+guest-error
+--readonly
+# spice-agent (relay) daemonizes=no ready=/run/user/1000/plasma-virtual-machines/golden/spice-agent.sock log=
+/usr/libexec/plasma-vm-launch
+--agent-relay
+/run/user/1000/plasma-virtual-machines/golden/spice-agent-vm.sock
+/run/user/1000/plasma-virtual-machines/golden/spice-agent.sock

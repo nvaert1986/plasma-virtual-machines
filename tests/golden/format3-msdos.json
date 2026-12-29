@@ -1,0 +1,101 @@
+{
+    "cdroms": [
+        {
+            "bootIndex": 2,
+            "file": "/isos/cd0.iso",
+            "id": "cd0",
+            "unit": 2
+        }
+    ],
+    "cpu": {
+        "cores": 1,
+        "hyperv": false,
+        "model": "pentium",
+        "sockets": 1,
+        "threads": 1
+    },
+    "created": "2026-12-23T12:00:00Z",
+    "description": "",
+    "disks": [
+        {
+            "bootIndex": 1,
+            "bus": "ide",
+            "discard": true,
+            "file": "disks/disk0.qcow2",
+            "format": "qcow2",
+            "id": "disk0",
+            "readOnly": false,
+            "unit": 0
+        }
+    ],
+    "extraArgs": [],
+    "floppies": [
+        {
+            "bootIndex": 3,
+            "file": "",
+            "id": "fd0",
+            "readOnly": false,
+            "unit": 0
+        }
+    ],
+    "formatVersion": 3,
+    "input": {
+        "tablet": false,
+        "usbController": "uhci"
+    },
+    "lifecycle": {
+        "autostart": false,
+        "shutdownTimeoutSec": 90
+    },
+    "machine": {
+        "accel": "kvm",
+        "chipset": "i440fx",
+        "clock": "localtime",
+        "firmware": "bios",
+        "pciPorts": [],
+        "version": "pc-i440fx-10.2"
+    },
+    "memory": {
+        "sizeMiB": 512
+    },
+    "name": "golden",
+    "nics": [
+        {
+            "backend": {
+                "forwards": [],
+                "type": "passt"
+            },
+            "id": "net0",
+            "mac": "52:54:00:4a:1c:9e",
+            "model": "pcnet",
+            "pci": {
+                "bus": "pci.0",
+                "function": 0,
+                "slot": 3
+            }
+        }
+    ],
+    "os": "msdos6.22",
+    "revision": 0,
+    "rng": {
+        "enabled": false
+    },
+    "serials": [
+        {
+            "backend": "socket",
+            "id": "serial0",
+            "log": true
+        }
+    ],
+    "sound": {
+        "model": "sb16",
+        "output": "off"
+    },
+    "tpm": {
+        "enabled": false
+    },
+    "uuid": "6f1c2a0e-3b5d-4c8e-9a41-2d7e5b90c113",
+    "video": {
+        "model": "cirrus"
+    }
+}

@@ -1,0 +1,28 @@
+{
+  "description": "A path that begins with a colon is a resource of Qt, not a file",
+  "interface-types": [
+    "uefi"
+  ],
+  "mapping": {
+    "device": "flash",
+    "mode": "split",
+    "executable": {
+      "filename": "/opt/firmware/code.fd",
+      "format": "raw"
+    },
+    "nvram-template": {
+      "filename": ":opt/firmware/variables.fd",
+      "format": "raw"
+    }
+  },
+  "targets": [
+    {
+      "architecture": "x86_64",
+      "machines": [
+        "pc-q35-*"
+      ]
+    }
+  ],
+  "features": [],
+  "tags": []
+}

@@ -1,0 +1,10 @@
+// SPDX-FileCopyrightText: 2026 The plasma-virtual-machines authors
+// SPDX-License-Identifier: GPL-2.0-or-later
+
+#pragma once
+
+#cmakedefine PVM_HAVE_LIBOSINFO
+#define PVM_INSTALL_BINDIR "@KDE_INSTALL_FULL_BINDIR@"
+#define PVM_INSTALL_LIBEXECDIR "@KDE_INSTALL_FULL_LIBEXECDIR@"
+// Only in a development build (POL-5).
+#cmakedefine PVM_BUILD_BIN_DIR "@PVM_BUILD_BIN_DIR@"

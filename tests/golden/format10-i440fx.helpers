@@ -1,0 +1,26 @@
+# net0 (passt) daemonizes=yes ready=/run/user/1000/plasma-virtual-machines/golden/net0.sock log=/vms/golden/logs/net0.passt.log
+/usr/bin/passt
+--socket
+/run/user/1000/plasma-virtual-machines/golden/net0.sock
+--one-off
+--quiet
+--pid
+/run/user/1000/plasma-virtual-machines/golden/net0.passt.pid
+--log-file
+/vms/golden/logs/net0.passt.log
+--mtu
+9000
+# share1 (virtiofsd) daemonizes=no ready=/run/user/1000/plasma-virtual-machines/golden/share1.sock log=
+/usr/libexec/virtiofsd
+--socket-path
+/run/user/1000/plasma-virtual-machines/golden/share1.sock
+--shared-dir
+/home/user/new
+--sandbox
+namespace
+--translate-uid
+squash-guest:0:1000:4294967295
+--translate-gid
+squash-guest:0:1000:4294967295
+--migration-on-error
+guest-error

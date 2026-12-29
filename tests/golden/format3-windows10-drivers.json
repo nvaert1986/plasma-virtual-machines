@@ -1,0 +1,164 @@
+{
+    "cdroms": [
+        {
+            "bootIndex": 2,
+            "file": "/isos/cd0.iso",
+            "id": "cd0",
+            "unit": 0
+        },
+        {
+            "file": "/isos/cd1.iso",
+            "id": "cd1",
+            "unit": 1
+        }
+    ],
+    "cpu": {
+        "cores": 2,
+        "hyperv": true,
+        "model": "host",
+        "sockets": 1,
+        "threads": 1
+    },
+    "created": "2026-12-23T12:00:00Z",
+    "description": "",
+    "disks": [
+        {
+            "bootIndex": 1,
+            "bus": "virtio-scsi",
+            "discard": true,
+            "file": "disks/disk0.qcow2",
+            "format": "qcow2",
+            "id": "disk0",
+            "readOnly": false,
+            "unit": 0
+        }
+    ],
+    "extraArgs": [],
+    "floppies": [],
+    "formatVersion": 3,
+    "input": {
+        "tablet": true,
+        "usbController": "xhci"
+    },
+    "lifecycle": {
+        "autostart": false,
+        "shutdownTimeoutSec": 90
+    },
+    "machine": {
+        "accel": "kvm",
+        "chipset": "q35",
+        "clock": "localtime",
+        "firmware": "bios",
+        "pciPorts": [
+            {
+                "chassis": 1,
+                "function": 0,
+                "id": "rp0",
+                "slot": 2
+            },
+            {
+                "chassis": 2,
+                "function": 1,
+                "id": "rp1",
+                "slot": 2
+            },
+            {
+                "chassis": 3,
+                "function": 2,
+                "id": "rp2",
+                "slot": 2
+            },
+            {
+                "chassis": 4,
+                "function": 3,
+                "id": "rp3",
+                "slot": 2
+            },
+            {
+                "chassis": 5,
+                "function": 4,
+                "id": "rp4",
+                "slot": 2
+            },
+            {
+                "chassis": 6,
+                "function": 5,
+                "id": "rp5",
+                "slot": 2
+            },
+            {
+                "chassis": 7,
+                "function": 6,
+                "id": "rp6",
+                "slot": 2
+            },
+            {
+                "chassis": 8,
+                "function": 7,
+                "id": "rp7",
+                "slot": 2
+            }
+        ],
+        "version": "pc-q35-10.2"
+    },
+    "memory": {
+        "sizeMiB": 512
+    },
+    "name": "golden",
+    "nics": [
+        {
+            "backend": {
+                "forwards": [],
+                "type": "passt"
+            },
+            "id": "net0",
+            "mac": "52:54:00:4a:1c:9e",
+            "model": "virtio-net",
+            "pci": {
+                "bus": "rp1",
+                "function": 0,
+                "slot": 0
+            }
+        }
+    ],
+    "os": "win10",
+    "revision": 0,
+    "rng": {
+        "enabled": true,
+        "pci": {
+            "bus": "rp0",
+            "function": 0,
+            "slot": 0
+        }
+    },
+    "scsi": {
+        "pci": {
+            "bus": "rp2",
+            "function": 0,
+            "slot": 0
+        }
+    },
+    "serials": [
+        {
+            "backend": "socket",
+            "id": "serial0",
+            "log": true
+        }
+    ],
+    "sound": {
+        "model": "hda",
+        "output": "off",
+        "pci": {
+            "bus": "pcie.0",
+            "function": 0,
+            "slot": 27
+        }
+    },
+    "tpm": {
+        "enabled": false
+    },
+    "uuid": "6f1c2a0e-3b5d-4c8e-9a41-2d7e5b90c113",
+    "video": {
+        "model": "vga"
+    }
+}

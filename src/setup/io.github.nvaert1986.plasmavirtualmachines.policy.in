@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN" "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<!--
+SPDX-FileCopyrightText: 2026 The plasma-virtual-machines authors
+SPDX-License-Identifier: GPL-2.0-or-later
+-->
+<policyconfig>
+  <vendor>plasma-virtual-machines</vendor>
+  <action id="io.github.nvaert1986.plasmavirtualmachines.allow-bridge">
+    <description>Allow virtual machines on a network bridge</description>
+    <message>Authentication is required to let virtual machines use a network bridge of this computer</message>
+    <icon_name>io.github.nvaert1986.plasmavirtualmachines</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">@KDE_INSTALL_FULL_LIBEXECDIR@/plasma-vm-setup</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">allow-bridge</annotate>
+  </action>
+  <action id="io.github.nvaert1986.plasmavirtualmachines.share-fuse">
+    <description>Let UDisks open the disk of a virtual machine</description>
+    <message>Authentication is required to let UDisks open what programs of users show with FUSE</message>
+    <icon_name>io.github.nvaert1986.plasmavirtualmachines</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">@KDE_INSTALL_FULL_LIBEXECDIR@/plasma-vm-setup</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">share-fuse</annotate>
+  </action>
+  <action id="io.github.nvaert1986.plasmavirtualmachines.take-cards">
+    <description>Give a card of this computer to a virtual machine</description>
+    <message>Authentication is required to give a card of this computer to a virtual machine while it runs</message>
+    <icon_name>io.github.nvaert1986.plasmavirtualmachines</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">@KDE_INSTALL_FULL_LIBEXECDIR@/plasma-vm-setup</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">take-cards</annotate>
+  </action>
+</policyconfig>

@@ -1,0 +1,5 @@
+# SPDX-FileCopyrightText: 2026 The plasma-virtual-machines authors
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+# OpenSSL keeps the algorithms that it loaded until the program ends.
+leak:libcrypto

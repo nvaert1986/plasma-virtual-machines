@@ -1,0 +1,76 @@
+{
+    "version": 6,
+    "configurePresets": [
+        {
+            "name": "base",
+            "hidden": true,
+            "generator": "Ninja",
+            "cacheVariables": {
+                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+                "BUILD_TESTING": "ON",
+                "PVM_RUN_FROM_BUILD": "ON"
+            }
+        },
+        {
+            "name": "dev",
+            "displayName": "Development: clang, warnings as errors, ASan and UBSan",
+            "inherits": "base",
+            "binaryDir": "${sourceDir}/build/dev",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "CMAKE_C_COMPILER": "clang",
+                "CMAKE_CXX_COMPILER": "clang++",
+                "ECM_ENABLE_SANITIZERS": "address;undefined",
+                "PVM_WERROR": "ON"
+            }
+        },
+        {
+            "name": "tsan",
+            "displayName": "ThreadSanitizer",
+            "inherits": "base",
+            "binaryDir": "${sourceDir}/build/tsan",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "CMAKE_C_COMPILER": "clang",
+                "CMAKE_CXX_COMPILER": "clang++",
+                "ECM_ENABLE_SANITIZERS": "thread",
+                "PVM_WERROR": "ON"
+            }
+        },
+        {
+            "name": "fuzz",
+            "displayName": "libFuzzer targets with ASan and UBSan",
+            "inherits": "base",
+            "binaryDir": "${sourceDir}/build/fuzz",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+                "CMAKE_C_COMPILER": "clang",
+                "CMAKE_CXX_COMPILER": "clang++",
+                "ECM_ENABLE_SANITIZERS": "address;undefined",
+                "PVM_BUILD_FUZZERS": "ON",
+                "BUILD_TESTING": "ON"
+            }
+        },
+        {
+            "name": "coverage",
+            "displayName": "Source based coverage",
+            "inherits": "base",
+            "binaryDir": "${sourceDir}/build/coverage",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "CMAKE_C_COMPILER": "clang",
+                "CMAKE_CXX_COMPILER": "clang++",
+                "PVM_COVERAGE": "ON"
+            }
+        },
+        {
+            "name": "release",
+            "displayName": "Release: system compiler, no warnings as errors",
+            "inherits": "base",
+            "binaryDir": "${sourceDir}/build/release",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "RelWithDebInfo"
+            }
+        }
+    ]
+}

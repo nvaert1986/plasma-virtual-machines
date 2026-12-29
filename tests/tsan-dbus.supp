@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: 2026 The plasma-virtual-machines authors
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+# For the tests that talk to D-Bus or use libosinfo. Qt, GLib and those are not built with ThreadSanitizer, so
+# it cannot see how they synchronize and reports their internals as races. Accesses made by
+# this project's own code stay checked.
+#
+# Only for those tests: the rule for libQt6Core can make a child process that QProcess forks
+# hang inside the sanitizer (utiltest does so every time).
+called_from_lib:libQt6Core.so.6
+called_from_lib:libQt6DBus.so.6
+called_from_lib:libQt6Test.so.6
+called_from_lib:libQt6Widgets.so.6
+called_from_lib:libKF6StatusNotifierItem.so.6
+# Paints large areas with threads of its own.
+called_from_lib:libQt6Gui.so.6
+called_from_lib:libKF6KIOCore.so.6
+# Has a mutex around its catalogs and their environment.
+called_from_lib:libKF6I18n.so.6
+called_from_lib:libdbus-1.so.3
+called_from_lib:libglib-2.0.so.0
+called_from_lib:libgobject-2.0.so.0
+called_from_lib:libgio-2.0.so.0
+called_from_lib:libosinfo-1.0.so.0
+called_from_lib:libxml2.so.16
+# PipeWire keeps a lock for a thread of its own.
+called_from_lib:libpipewire-module-rt.so
+mutex:libpipewire-module-rt.so
+
+# Our own code, where Qt hands something from one thread to another and the sanitizer cannot see it. Each was read:
+# the question goes through the event queue of the window, and its answer comes back with a QSemaphore.
+race:PlasmaVm::DiskPasswordAsker::ask
+# Services that a test invents. Qt calls them from the thread of its connection, and the test looks at them after the
+# answer came over the bus.
+race:PlasmaVm::TestSupport::Invented
+race:InventedTray
+# The driver of a graphics card draws with threads of its own.
+called_from_lib:libgallium
+called_from_lib:libEGL_mesa
+called_from_lib:libnvidia-eglcore
+called_from_lib:libnvidia-glsi
+called_from_lib:libEGL_nvidia
+mutex:libnvidia-eglcore

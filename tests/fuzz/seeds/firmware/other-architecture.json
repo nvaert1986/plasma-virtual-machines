@@ -1,0 +1,27 @@
+{
+  "description": "Invented firmware for another processor, without a mode",
+  "interface-types": [
+    "uefi"
+  ],
+  "mapping": {
+    "device": "flash",
+    "executable": {
+      "filename": "/opt/firmware/arm/code.fd",
+      "format": "raw"
+    },
+    "nvram-template": {
+      "filename": "/opt/firmware/arm/variables.fd",
+      "format": "raw"
+    }
+  },
+  "targets": [
+    {
+      "architecture": "aarch64",
+      "machines": [
+        "virt-*"
+      ]
+    }
+  ],
+  "features": [],
+  "tags": []
+}

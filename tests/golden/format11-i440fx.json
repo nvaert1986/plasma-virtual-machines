@@ -1,0 +1,212 @@
+{
+    "cdroms": [
+        {
+            "bootIndex": 3,
+            "file": "",
+            "id": "cd0",
+            "unit": 2
+        }
+    ],
+    "cpu": {
+        "cores": 2,
+        "features": [],
+        "hyperv": false,
+        "inUse": 0,
+        "model": "486",
+        "numa": false,
+        "sockets": 1,
+        "threads": 1
+    },
+    "created": "2026-12-23T12:00:00Z",
+    "description": "",
+    "disks": [
+        {
+            "bootIndex": 1,
+            "bus": "virtio-scsi",
+            "cache": "standard",
+            "discard": true,
+            "file": "disks/disk0.qcow2",
+            "format": "qcow2",
+            "id": "disk0",
+            "ioThread": false,
+            "readOnly": false,
+            "ssd": false,
+            "unit": 0
+        },
+        {
+            "bus": "ide",
+            "cache": "standard",
+            "discard": true,
+            "file": "disks/disk1.qcow2",
+            "format": "qcow2",
+            "id": "disk1",
+            "ioThread": false,
+            "readOnly": false,
+            "ssd": false,
+            "unit": 0
+        },
+        {
+            "bootIndex": 9,
+            "bus": "usb",
+            "cache": "standard",
+            "discard": true,
+            "file": "disks/stick.img",
+            "format": "raw",
+            "id": "disk50",
+            "ioThread": false,
+            "readOnly": false,
+            "ssd": false,
+            "unit": 2
+        }
+    ],
+    "extraArgs": [],
+    "floppies": [
+        {
+            "bootIndex": 2,
+            "file": "/isos/fd0.img",
+            "id": "fd0",
+            "readOnly": true,
+            "unit": 0
+        }
+    ],
+    "formatVersion": 11,
+    "guestAgents": {
+        "pci": {
+            "bus": "pci.0",
+            "function": 0,
+            "slot": 5
+        },
+        "qemu": true,
+        "spice": false
+    },
+    "hostShare": {
+        "cpus": [],
+        "limitPercent": 0
+    },
+    "input": {
+        "tablet": false,
+        "usbController": "uhci",
+        "usbPorts": 4
+    },
+    "lifecycle": {
+        "autostart": false,
+        "protected": true,
+        "shutdownTimeoutSec": 90,
+        "startDelaySec": 30,
+        "startOrder": 1
+    },
+    "machine": {
+        "accel": "kvm",
+        "chipset": "i440fx",
+        "clock": "utc",
+        "firmware": "uefi",
+        "iommu": "none",
+        "pciPorts": [],
+        "version": "pc-i440fx-10.2"
+    },
+    "memory": {
+        "maximumMiB": 0,
+        "sizeMiB": 2048
+    },
+    "name": "format10-i440fx",
+    "nics": [
+        {
+            "backend": {
+                "forwards": [],
+                "type": "passt"
+            },
+            "cable": true,
+            "id": "net0",
+            "mac": "52:54:00:4a:1c:9e",
+            "model": "ne2000",
+            "mtu": 9000
+        }
+    ],
+    "os": "",
+    "revision": 0,
+    "rng": {
+        "enabled": true,
+        "pci": {
+            "bus": "pci.0",
+            "function": 0,
+            "slot": 3
+        }
+    },
+    "scsi": {
+        "pci": {
+            "bus": "pci.0",
+            "function": 0,
+            "slot": 4
+        }
+    },
+    "serials": [
+        {
+            "backend": "socket",
+            "id": "serial0",
+            "log": true
+        }
+    ],
+    "sharedFolders": [
+        {
+            "id": "share0",
+            "name": "work",
+            "path": "/home/user/work",
+            "pci": {
+                "bus": "pci.0",
+                "function": 0,
+                "slot": 16
+            },
+            "readOnly": false,
+            "way": "9p"
+        },
+        {
+            "id": "share1",
+            "name": "new",
+            "path": "/home/user/new",
+            "pci": {
+                "bus": "pci.0",
+                "function": 0,
+                "slot": 17
+            },
+            "readOnly": false,
+            "way": "virtiofs"
+        }
+    ],
+    "smbios": {
+        "family": "f",
+        "manufacturer": "a",
+        "product": "b",
+        "serial": "d",
+        "sku": "e",
+        "version": "c"
+    },
+    "sound": {
+        "microphone": false,
+        "model": "sb16",
+        "output": "off"
+    },
+    "tpm": {
+        "enabled": false
+    },
+    "uefi": {
+        "format": "qcow2",
+        "secureBoot": false,
+        "sizeBytes": 540672,
+        "variables": "uefi/variables.fd"
+    },
+    "usbDevices": [],
+    "uuid": "6f1c2a0e-3b5d-4c8e-9a41-2d7e5b90c113",
+    "video": {
+        "model": "vga",
+        "screens": 1
+    },
+    "watchdog": {
+        "action": "poweroff",
+        "enabled": true,
+        "pci": {
+            "bus": "pci.0",
+            "function": 0,
+            "slot": 20
+        }
+    }
+}

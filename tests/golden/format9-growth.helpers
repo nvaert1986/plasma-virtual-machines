@@ -1,0 +1,17 @@
+# net1 (passt) daemonizes=yes ready=/run/user/1000/plasma-virtual-machines/golden/net1.sock log=/vms/golden/logs/net1.passt.log
+/usr/bin/passt
+--socket
+/run/user/1000/plasma-virtual-machines/golden/net1.sock
+--one-off
+--quiet
+--pid
+/run/user/1000/plasma-virtual-machines/golden/net1.passt.pid
+--log-file
+/vms/golden/logs/net1.passt.log
+--mtu
+1400
+# spice-agent (relay) daemonizes=no ready=/run/user/1000/plasma-virtual-machines/golden/spice-agent.sock log=
+/usr/libexec/plasma-vm-launch
+--agent-relay
+/run/user/1000/plasma-virtual-machines/golden/spice-agent-vm.sock
+/run/user/1000/plasma-virtual-machines/golden/spice-agent.sock

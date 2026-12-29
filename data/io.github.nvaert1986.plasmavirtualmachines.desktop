@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 The plasma-virtual-machines authors
+# SPDX-License-Identifier: GPL-2.0-or-later
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=Plasma Virtual Machines
+Name[nl]=Plasma Virtual Machines
+GenericName=Virtual Machine Manager
+GenericName[nl]=Beheer van virtuele machines
+Comment=Create and run virtual machines with QEMU
+Comment[nl]=Virtuele machines maken en uitvoeren met QEMU
+Exec=plasma-virtual-machines %F
+Icon=io.github.nvaert1986.plasmavirtualmachines
+Categories=Qt;KDE;System;Emulator;
+Keywords=virtual machine;vm;qemu;kvm;emulator;
+Keywords[nl]=virtuele machine;vm;qemu;kvm;emulator;
+DBusActivatable=false
+SingleMainWindow=true
+StartupNotify=true
+MimeType=application/x-plasma-virtual-machine;

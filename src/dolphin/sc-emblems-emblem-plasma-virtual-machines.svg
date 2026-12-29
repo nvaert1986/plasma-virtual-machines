@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+SPDX-FileCopyrightText: 2026 The plasma-virtual-machines authors
+SPDX-License-Identifier: GPL-2.0-or-later
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <rect x=".5" y=".5" width="15" height="15" rx="4" fill="#f57f17" stroke="#ffffff"/>
+  <path d="M5.500 4.300v7.400a.8.8 0 0 0 1.200.7l6-3.700a.8.8 0 0 0 0-1.400l-6-3.700a.8.8 0 0 0-1.200.7z" fill="#ffffff"/>
+</svg>

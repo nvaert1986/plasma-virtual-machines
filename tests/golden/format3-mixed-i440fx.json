@@ -1,0 +1,123 @@
+{
+    "cdroms": [
+        {
+            "bootIndex": 3,
+            "file": "",
+            "id": "cd0",
+            "unit": 2
+        }
+    ],
+    "cpu": {
+        "cores": 2,
+        "hyperv": false,
+        "model": "486",
+        "sockets": 1,
+        "threads": 1
+    },
+    "created": "2026-12-23T12:00:00Z",
+    "description": "",
+    "disks": [
+        {
+            "bootIndex": 1,
+            "bus": "virtio-scsi",
+            "discard": true,
+            "file": "disks/disk0.qcow2",
+            "format": "qcow2",
+            "id": "disk0",
+            "readOnly": false,
+            "unit": 0
+        },
+        {
+            "bus": "ide",
+            "discard": true,
+            "file": "disks/disk1.qcow2",
+            "format": "qcow2",
+            "id": "disk1",
+            "readOnly": false,
+            "unit": 0
+        }
+    ],
+    "extraArgs": [],
+    "floppies": [
+        {
+            "bootIndex": 2,
+            "file": "/isos/fd0.img",
+            "id": "fd0",
+            "readOnly": true,
+            "unit": 0
+        }
+    ],
+    "formatVersion": 3,
+    "input": {
+        "tablet": true,
+        "usbController": "xhci"
+    },
+    "lifecycle": {
+        "autostart": false,
+        "shutdownTimeoutSec": 90
+    },
+    "machine": {
+        "accel": "kvm",
+        "chipset": "i440fx",
+        "clock": "utc",
+        "firmware": "uefi",
+        "pciPorts": [],
+        "version": "pc-i440fx-10.2"
+    },
+    "memory": {
+        "sizeMiB": 2048
+    },
+    "name": "golden",
+    "nics": [
+        {
+            "backend": {
+                "forwards": [],
+                "type": "passt"
+            },
+            "id": "net0",
+            "mac": "52:54:00:4a:1c:9e",
+            "model": "ne2000"
+        }
+    ],
+    "os": "",
+    "revision": 0,
+    "rng": {
+        "enabled": true,
+        "pci": {
+            "bus": "pci.0",
+            "function": 0,
+            "slot": 3
+        }
+    },
+    "scsi": {
+        "pci": {
+            "bus": "pci.0",
+            "function": 0,
+            "slot": 4
+        }
+    },
+    "serials": [
+        {
+            "backend": "socket",
+            "id": "serial0",
+            "log": true
+        }
+    ],
+    "sound": {
+        "model": "sb16",
+        "output": "off"
+    },
+    "tpm": {
+        "enabled": false
+    },
+    "uefi": {
+        "format": "qcow2",
+        "secureBoot": false,
+        "sizeBytes": 540672,
+        "variables": "uefi/variables.fd"
+    },
+    "uuid": "6f1c2a0e-3b5d-4c8e-9a41-2d7e5b90c113",
+    "video": {
+        "model": "vga"
+    }
+}

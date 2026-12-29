@@ -1,0 +1,67 @@
+[Global]
+IconName=io.github.nvaert1986.plasmavirtualmachines
+Name=Plasma Virtual Machines
+Name[nl]=Plasma Virtual Machines
+Comment=Virtual machines on this computer
+Comment[nl]=Virtuele machines op deze computer
+DesktopEntry=io.github.nvaert1986.plasmavirtualmachines
+
+[Event/vmFailed]
+Name=Virtual machine failed
+Name[nl]=Virtuele machine mislukt
+Comment=A virtual machine ended or stands still because of a fault
+Comment[nl]=Een virtuele machine is gestopt of staat stil door een fout
+Action=Popup
+Urgency=Critical
+
+[Event/guestCrashed]
+Name=System in a virtual machine crashed
+Name[nl]=Systeem in een virtuele machine gecrasht
+Comment=The guest reported a crash, or did not answer its watchdog any more
+Comment[nl]=De gast meldde een crash, of reageerde niet meer op de watchdog
+Action=Popup
+
+[Event/diskError]
+Name=Disk cannot be written
+Name[nl]=Schijf kan niet worden beschreven
+Comment=A virtual machine is paused because its disk cannot be written
+Comment[nl]=Een virtuele machine is gepauzeerd omdat haar schijf niet kan worden beschreven
+Action=Popup
+Urgency=Critical
+
+[Event/driveFull]
+Name=Little space left
+Name[nl]=Weinig ruimte over
+Comment=A drive with disk images is nearly full
+Comment[nl]=Een schijf met schijfimages is bijna vol
+Action=Popup
+
+[Event/installed]
+Name=Microsoft Windows is installed
+Name[nl]=Microsoft Windows is geïnstalleerd
+Comment=An installation without questions is ready
+Comment[nl]=Een installatie zonder vragen is klaar
+Action=Popup
+
+[Event/taskDone]
+Name=Task finished
+Name[nl]=Taak voltooid
+Comment=An import, a clone or an export is ready
+Comment[nl]=Een import, kloon of export is klaar
+Action=Popup
+Urgency=Low
+
+[Event/snapshotFailed]
+Name=No automatic snapshot
+Name[nl]=Geen automatische snapshot
+Comment=A virtual machine could not make a snapshot by itself
+Comment[nl]=Van een virtuele machine kon niet vanzelf een snapshot worden gemaakt
+Action=Popup
+Urgency=Normal
+
+[Event/taskFailed]
+Name=Task failed
+Name[nl]=Taak mislukt
+Comment=An import, a clone or an export did not work
+Comment[nl]=Een import, kloon of export is niet gelukt
+Action=Popup

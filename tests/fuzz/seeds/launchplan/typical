@@ -1,0 +1,26 @@
+{
+  "planVersion": 1,
+  "vmUuid": "6f1c2a0e-3b5d-4c8e-9a41-2d7e5b90c113",
+  "vmFolder": "/vms/sample",
+  "shutdownTimeoutSec": 90,
+  "helpers": [
+    {
+      "name": "net0 (passt)",
+      "program": "/usr/bin/passt",
+      "arguments": [
+        "--socket",
+        "/run/x/net0.sock",
+        "--one-off"
+      ],
+      "daemonizes": true,
+      "readySocket": "/run/x/net0.sock",
+      "logFile": "/vms/sample/logs/net0.passt.log"
+    }
+  ],
+  "qemuProgram": "/usr/bin/qemu-system-x86_64",
+  "qemuArguments": [
+    "-name",
+    "guest=sample",
+    "-nodefaults"
+  ]
+}

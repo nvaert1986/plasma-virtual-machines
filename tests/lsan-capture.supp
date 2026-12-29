@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: 2026 The plasma-virtual-machines authors
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+# KDE's message dialogs play the notification sound of the desktop. The notification is
+# still in progress when the short test program ends.
+leak:libKF6Notifications
+leak:libcanberra
+leak:libpulse
+# Konsole's component keeps a few objects of its own.
+leak:libkonsoleprivate
+# libosinfo 1.12.0 loses about 1 KB for every file that turns out not to be an ISO file. A
+# program of ten lines in C shows the same; for a real ISO file nothing is lost.
+leak:osinfo_media_create_from_location
+# Only for itest-capture: after a restart of the compositor, Qt 6.12 does not free the old connection
+# with everything that belongs to it. Without that part of the test nothing is lost.
+leak:libwayland-client
+# Only for itest-activation: the list of installed programs, which KDE reads once and keeps.
+leak:libKF6Service

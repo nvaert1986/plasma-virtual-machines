@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-FileCopyrightText: 2026 The plasma-virtual-machines authors -->
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<!-- The systems the window tests know, whatever database is installed. -->
+<libosinfo version="0.0.1">
+  <os id="http://microsoft.com/win/xp">
+    <short-id>winxp</short-id>
+    <name>Microsoft Windows XP</name>
+    <version>5.1</version>
+    <vendor>Microsoft Corporation</vendor>
+    <family>winnt</family>
+    <distro>win</distro>
+  </os>
+</libosinfo>

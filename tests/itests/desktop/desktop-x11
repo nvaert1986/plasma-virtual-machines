@@ -1,0 +1,2 @@
+#!/bin/sh
+exec startx /usr/local/bin/desktop-session -- :0 vt7 -keeptty -nolisten tcp

@@ -1,0 +1,2 @@
+#!/bin/sh
+exec labwc -s "spice-vdagent -x"

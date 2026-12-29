@@ -1,0 +1,27 @@
+{
+  "description": "Invented firmware that QEMU keeps in memory",
+  "interface-types": [
+    "uefi"
+  ],
+  "mapping": {
+    "device": "memory",
+    "filename": "/opt/firmware/memory/code.fd",
+    "uefi-vars": {
+      "template": "/opt/firmware/memory/variables.json"
+    }
+  },
+  "targets": [
+    {
+      "architecture": "x86_64",
+      "machines": [
+        "pc-q35-*"
+      ]
+    }
+  ],
+  "features": [
+    "host-uefi-vars",
+    "secure-boot",
+    "enrolled-keys"
+  ],
+  "tags": []
+}

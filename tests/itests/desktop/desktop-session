@@ -1,0 +1,5 @@
+#!/bin/sh
+xset s off -dpms
+# In the foreground it ends together with its service. The one of a real desktop comes back by itself.
+(while :; do spice-vdagent -x; sleep 1; done) &
+exec openbox

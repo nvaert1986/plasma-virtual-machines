@@ -1,0 +1,1 @@
+{"kind": "plasma-virtual-machines export", "version": 1, "files": [{"name": "vm.json", "size": 10}, {"name": "disks/disk0.qcow2", "size": 20}]}

@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 The plasma-virtual-machines authors
+# SPDX-License-Identifier: GPL-2.0-or-later
+[Desktop Entry]
+Name=Plasma Virtual Machines
+Name[nl]=Plasma Virtual Machines
+Comment=Find virtual machines, open and start them
+Comment[nl]=Virtuele machines zoeken, openen en starten
+Type=Service
+Icon=io.github.nvaert1986.plasmavirtualmachines
+X-KDE-PluginInfo-Author=The plasma-virtual-machines authors
+X-KDE-PluginInfo-Name=plasmavirtualmachines
+X-KDE-PluginInfo-Version=1.0
+X-KDE-PluginInfo-License=GPL
+X-KDE-PluginInfo-EnabledByDefault=true
+X-Plasma-API=DBus
+X-Plasma-DBusRunner-Service=io.github.nvaert1986.plasmavirtualmachines.runner
+X-Plasma-DBusRunner-Path=/runner
+X-Plasma-Request-Actions-Once=true
+X-Plasma-Runner-Min-Letter-Count=2
+X-Plasma-Runner-Syntaxes=:q:
+X-Plasma-Runner-Syntax-Descriptions=Finds virtual machines whose name contains :q:
+X-Plasma-Runner-Syntax-Descriptions[nl]=Zoekt virtuele machines met :q: in de naam

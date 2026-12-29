@@ -1,0 +1,246 @@
+{
+    "formatVersion": 1,
+    "uuid": "6f1c2a0e-3b5d-4c8e-9a41-2d7e5b90c113",
+    "name": "golden",
+    "description": "Several disks and network cards\nacross two port groups",
+    "os": "debian13",
+    "created": "2026-01-31T12:00:00Z",
+    "revision": 0,
+    "machine": {
+        "chipset": "q35",
+        "version": "pc-q35-10.2",
+        "accel": "kvm",
+        "firmware": "bios",
+        "pciPorts": [
+            {
+                "id": "rp0",
+                "slot": 2,
+                "function": 0,
+                "chassis": 1
+            },
+            {
+                "id": "rp1",
+                "slot": 2,
+                "function": 1,
+                "chassis": 2
+            },
+            {
+                "id": "rp2",
+                "slot": 2,
+                "function": 2,
+                "chassis": 3
+            },
+            {
+                "id": "rp3",
+                "slot": 2,
+                "function": 3,
+                "chassis": 4
+            },
+            {
+                "id": "rp4",
+                "slot": 2,
+                "function": 4,
+                "chassis": 5
+            },
+            {
+                "id": "rp5",
+                "slot": 2,
+                "function": 5,
+                "chassis": 6
+            },
+            {
+                "id": "rp6",
+                "slot": 2,
+                "function": 6,
+                "chassis": 7
+            },
+            {
+                "id": "rp7",
+                "slot": 2,
+                "function": 7,
+                "chassis": 8
+            },
+            {
+                "id": "rp8",
+                "slot": 3,
+                "function": 0,
+                "chassis": 9
+            },
+            {
+                "id": "rp9",
+                "slot": 3,
+                "function": 1,
+                "chassis": 10
+            },
+            {
+                "id": "rp10",
+                "slot": 3,
+                "function": 2,
+                "chassis": 11
+            },
+            {
+                "id": "rp11",
+                "slot": 3,
+                "function": 3,
+                "chassis": 12
+            },
+            {
+                "id": "rp12",
+                "slot": 3,
+                "function": 4,
+                "chassis": 13
+            },
+            {
+                "id": "rp13",
+                "slot": 3,
+                "function": 5,
+                "chassis": 14
+            },
+            {
+                "id": "rp14",
+                "slot": 3,
+                "function": 6,
+                "chassis": 15
+            },
+            {
+                "id": "rp15",
+                "slot": 3,
+                "function": 7,
+                "chassis": 16
+            }
+        ]
+    },
+    "cpu": {
+        "model": "host",
+        "sockets": 2,
+        "cores": 4,
+        "threads": 2
+    },
+    "memory": {
+        "sizeMiB": 16384
+    },
+    "disks": [
+        {
+            "id": "disk0",
+            "bus": "virtio-blk",
+            "file": "disks/disk0.qcow2",
+            "format": "qcow2",
+            "readOnly": false,
+            "discard": true,
+            "pci": {
+                "bus": "rp1",
+                "slot": 0,
+                "function": 0
+            },
+            "bootIndex": 2
+        },
+        {
+            "id": "disk1",
+            "bus": "virtio-blk",
+            "file": "disks/data.img",
+            "format": "raw",
+            "readOnly": true,
+            "discard": false,
+            "pci": {
+                "bus": "rp3",
+                "slot": 0,
+                "function": 0
+            }
+        },
+        {
+            "id": "disk2",
+            "bus": "virtio-blk",
+            "file": "/srv/images/shared.qcow2",
+            "format": "qcow2",
+            "readOnly": false,
+            "discard": true,
+            "pci": {
+                "bus": "rp9",
+                "slot": 0,
+                "function": 0
+            },
+            "bootIndex": 1
+        }
+    ],
+    "nics": [
+        {
+            "id": "net0",
+            "model": "virtio-net",
+            "mac": "52:54:00:00:00:01",
+            "backend": {
+                "type": "passt",
+                "forwards": [
+                    {
+                        "protocol": "tcp",
+                        "hostAddress": "0.0.0.0",
+                        "hostPort": 8080,
+                        "guestPort": 80
+                    },
+                    {
+                        "protocol": "udp",
+                        "hostAddress": "::1",
+                        "hostPort": 5353,
+                        "guestPort": 53
+                    }
+                ]
+            },
+            "pci": {
+                "bus": "rp2",
+                "slot": 0,
+                "function": 0
+            }
+        },
+        {
+            "id": "net1",
+            "model": "virtio-net",
+            "mac": "52:54:00:00:00:02",
+            "backend": {
+                "type": "none"
+            },
+            "pci": {
+                "bus": "rp4",
+                "slot": 0,
+                "function": 0
+            }
+        },
+        {
+            "id": "net2",
+            "model": "virtio-net",
+            "mac": "52:54:00:00:00:03",
+            "backend": {
+                "type": "passt",
+                "forwards": []
+            },
+            "pci": {
+                "bus": "rp15",
+                "slot": 0,
+                "function": 0
+            }
+        }
+    ],
+    "serials": [
+        {
+            "id": "serial0",
+            "backend": "socket",
+            "log": true
+        },
+        {
+            "id": "serial1",
+            "backend": "socket",
+            "log": false
+        }
+    ],
+    "rng": {
+        "enabled": true,
+        "pci": {
+            "bus": "rp0",
+            "slot": 0,
+            "function": 0
+        }
+    },
+    "lifecycle": {
+        "autostart": true,
+        "shutdownTimeoutSec": 30
+    },
+    "extraArgs": []
+}

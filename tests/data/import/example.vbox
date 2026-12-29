@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<VirtualBox xmlns="http://www.virtualbox.org/" version="1.19-linux">
+  <Machine uuid="{11111111-2222-4333-8444-555555555555}" name="My Debian (test)" OSType="Debian12_64" snapshotFolder="Snapshots">
+    <Description>An invented machine</Description>
+    <MediaRegistry>
+      <HardDisks>
+        <HardDisk uuid="{aaaaaaaa-0000-4000-8000-000000000001}" location="first.vdi" format="VDI" type="Normal"/>
+        <HardDisk uuid="{aaaaaaaa-0000-4000-8000-000000000002}" location="second.vmdk" format="VMDK" type="Normal"/>
+      </HardDisks>
+    </MediaRegistry>
+    <Hardware>
+      <CPU count="3"/>
+      <Memory RAMSize="1536"/>
+      <Firmware type="EFI"/>
+      <Chipset type="ICH9"/>
+      <Display controller="VMSVGA" VRAMSize="16" monitorCount="2"/>
+      <Network>
+        <Adapter slot="0" enabled="true" MACAddress="080027A1B2C3" type="82540EM">
+          <DisabledModes>
+            <InternalNetwork name="before"/>
+          </DisabledModes>
+          <NAT localhost-reachable="true">
+            <Forwarding name="ssh" proto="1" hostip="127.0.0.1" hostport="2222" guestport="22"/>
+            <Forwarding name="dns" proto="0" hostport="5353" guestport="53"/>
+          </NAT>
+        </Adapter>
+        <Adapter slot="1" enabled="true" MACAddress="080027A1B2C4" cable="false" type="virtio">
+          <InternalNetwork name="lab net"/>
+        </Adapter>
+        <Adapter slot="2" enabled="true" MACAddress="080027A1B2C5" type="82543GC">
+          <BridgedInterface name="eth0"/>
+        </Adapter>
+        <Adapter slot="3" enabled="false" MACAddress="080027A1B2C6" type="82540EM"/>
+      </Network>
+      <AudioAdapter controller="HDA" enabled="true"/>
+      <RTC localOrUTC="UTC"/>
+      <SharedFolders>
+        <SharedFolder name="things" hostPath="/home/user/things" writable="true"/>
+      </SharedFolders>
+      <StorageControllers>
+        <StorageController name="SATA" type="AHCI" PortCount="3">
+          <AttachedDevice type="HardDisk" port="0" device="0">
+            <Image uuid="{aaaaaaaa-0000-4000-8000-000000000001}"/>
+          </AttachedDevice>
+          <AttachedDevice passthrough="false" type="DVD" port="1" device="0"/>
+        </StorageController>
+        <StorageController name="SCSI" type="LsiLogic" PortCount="16">
+          <AttachedDevice type="HardDisk" port="0" device="0">
+            <Image uuid="{aaaaaaaa-0000-4000-8000-000000000002}"/>
+          </AttachedDevice>
+        </StorageController>
+      </StorageControllers>
+    </Hardware>
+  </Machine>
+</VirtualBox>

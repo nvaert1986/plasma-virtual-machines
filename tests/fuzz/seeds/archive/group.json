@@ -1,0 +1,1 @@
+{"kind":"plasma-virtual-machines group","version":1,"name":"Lab","networks":["lab","wan"],"machines":[{"name":"router","uuid":"8f14e45f-ceea-467f-a8b0-1d2c3b4a5968","position":1,"waitSec":30,"waitForAgent":false},{"name":"client","uuid":"1f0e3dad-9990-4345-b743-9f8ffabdffc4","position":0,"waitSec":0,"waitForAgent":true}]}

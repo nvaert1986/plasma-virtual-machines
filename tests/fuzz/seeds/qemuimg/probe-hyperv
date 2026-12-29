@@ -1,0 +1,29 @@
+{
+  "version": "10.2.3",
+  "machines": [
+    {
+      "name": "pc-q35-10.2",
+      "deprecated": false
+    },
+    {
+      "name": "pc-q35-6.2",
+      "deprecated": true
+    },
+    {
+      "name": "q35",
+      "deprecated": false
+    }
+  ],
+  "devices": [
+    "virtio-blk-pci",
+    "virtio-net-pci"
+  ],
+  "netdevs": [
+    "stream",
+    "user"
+  ],
+  "hypervFunctions": [
+    "hv-evmcs",
+    "hv-apicv"
+  ]
+}

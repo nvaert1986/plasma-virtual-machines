@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 The plasma-virtual-machines authors
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+# EGL makes one object for each graphics card and keeps it until the program ends. It does not
+# grow: every reader of pictures uses the same one.
+leak:libEGL_mesa
+leak:libgallium
+leak:libEGL_nvidia
+leak:libnvidia
+# The driver asks the desktop for its settings.
+leak:libdbus-1

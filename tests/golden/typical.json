@@ -1,0 +1,133 @@
+{
+    "formatVersion": 1,
+    "uuid": "6f1c2a0e-3b5d-4c8e-9a41-2d7e5b90c113",
+    "name": "golden",
+    "description": "",
+    "os": "debian13",
+    "created": "2026-01-31T12:00:00Z",
+    "revision": 0,
+    "machine": {
+        "chipset": "q35",
+        "version": "pc-q35-10.2",
+        "accel": "kvm",
+        "firmware": "bios",
+        "pciPorts": [
+            {
+                "id": "rp0",
+                "slot": 2,
+                "function": 0,
+                "chassis": 1
+            },
+            {
+                "id": "rp1",
+                "slot": 2,
+                "function": 1,
+                "chassis": 2
+            },
+            {
+                "id": "rp2",
+                "slot": 2,
+                "function": 2,
+                "chassis": 3
+            },
+            {
+                "id": "rp3",
+                "slot": 2,
+                "function": 3,
+                "chassis": 4
+            },
+            {
+                "id": "rp4",
+                "slot": 2,
+                "function": 4,
+                "chassis": 5
+            },
+            {
+                "id": "rp5",
+                "slot": 2,
+                "function": 5,
+                "chassis": 6
+            },
+            {
+                "id": "rp6",
+                "slot": 2,
+                "function": 6,
+                "chassis": 7
+            },
+            {
+                "id": "rp7",
+                "slot": 2,
+                "function": 7,
+                "chassis": 8
+            }
+        ]
+    },
+    "cpu": {
+        "model": "host",
+        "sockets": 1,
+        "cores": 2,
+        "threads": 1
+    },
+    "memory": {
+        "sizeMiB": 2048
+    },
+    "disks": [
+        {
+            "id": "disk0",
+            "bus": "virtio-blk",
+            "file": "disks/disk0.qcow2",
+            "format": "qcow2",
+            "readOnly": false,
+            "discard": true,
+            "pci": {
+                "bus": "rp1",
+                "slot": 0,
+                "function": 0
+            },
+            "bootIndex": 1
+        }
+    ],
+    "nics": [
+        {
+            "id": "net0",
+            "model": "virtio-net",
+            "mac": "52:54:00:4a:1c:9e",
+            "backend": {
+                "type": "passt",
+                "forwards": [
+                    {
+                        "protocol": "tcp",
+                        "hostAddress": "127.0.0.1",
+                        "hostPort": 2222,
+                        "guestPort": 22
+                    }
+                ]
+            },
+            "pci": {
+                "bus": "rp2",
+                "slot": 0,
+                "function": 0
+            }
+        }
+    ],
+    "serials": [
+        {
+            "id": "serial0",
+            "backend": "socket",
+            "log": true
+        }
+    ],
+    "rng": {
+        "enabled": true,
+        "pci": {
+            "bus": "rp0",
+            "slot": 0,
+            "function": 0
+        }
+    },
+    "lifecycle": {
+        "autostart": false,
+        "shutdownTimeoutSec": 90
+    },
+    "extraArgs": []
+}

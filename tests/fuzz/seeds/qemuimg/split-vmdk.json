@@ -1,0 +1,1 @@
+{"children":[{"name":"extents.0","info":{"children":[],"virtual-size":327680,"filename":"split-s001.vmdk","format":"file"}},{"name":"file","info":{"filename":"split.vmdk","format":"file"}}],"virtual-size":3221225472,"filename":"split.vmdk","format":"vmdk","actual-size":28672,"backing-filename":"base.vmdk","format-specific":{"type":"vmdk","data":{"data-file":"content.raw"}}}

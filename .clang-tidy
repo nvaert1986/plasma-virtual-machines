@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 The plasma-virtual-machines authors
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+# Style-only checks that are switched off on purpose:
+#   modernize-use-designated-initializers  small value types such as Error are filled by position
+#   performance-enum-size                  a smaller enum saves nothing here
+Checks: >
+  -*,
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  clang-analyzer-*,
+  cert-err33-c,
+  cert-err34-c,
+  cert-flp30-c,
+  misc-*,
+  -misc-include-cleaner,
+  -misc-non-private-member-variables-in-classes,
+  -misc-no-recursion,
+  -misc-const-correctness,
+  modernize-*,
+  -modernize-use-trailing-return-type,
+  -modernize-use-nodiscard,
+  -modernize-use-designated-initializers,
+  performance-*,
+  -performance-enum-size,
+  readability-container-size-empty,
+  readability-duplicate-include,
+  readability-misleading-indentation,
+  readability-redundant-control-flow,
+  readability-redundant-declaration,
+  readability-simplify-boolean-expr
+WarningsAsErrors: '*'
+HeaderFilterRegex: '.*/(src|tests)/.*'
+# What moc makes.
+ExcludeHeaderFilterRegex: '.*/build/.*'
+FormatStyle: file
+CheckOptions:
+  # A cast to void is how this project marks a result that is ignored on purpose.
+  bugprone-unused-return-value.AllowCastToVoid: true
+  cert-err33-c.AllowCastToVoid: true

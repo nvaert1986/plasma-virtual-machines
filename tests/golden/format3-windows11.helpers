@@ -1,0 +1,21 @@
+# net0 (passt) daemonizes=yes ready=/run/user/1000/plasma-virtual-machines/golden/net0.sock log=/vms/golden/logs/net0.passt.log
+/usr/bin/passt
+--socket
+/run/user/1000/plasma-virtual-machines/golden/net0.sock
+--one-off
+--quiet
+--pid
+/run/user/1000/plasma-virtual-machines/golden/net0.passt.pid
+--log-file
+/vms/golden/logs/net0.passt.log
+# tpm0 (swtpm) daemonizes=no ready=/run/user/1000/plasma-virtual-machines/golden/tpm0.sock log=/vms/golden/logs/tpm0.log
+/usr/bin/swtpm
+socket
+--tpm2
+--tpmstate
+dir=/run/user/1000/plasma-virtual-machines/golden/folder/tpm,mode=0600
+--ctrl
+type=unixio,path=/run/user/1000/plasma-virtual-machines/golden/tpm0.sock,mode=0600
+--log
+file=/run/user/1000/plasma-virtual-machines/golden/folder/logs/tpm0.log,level=1
+--terminate

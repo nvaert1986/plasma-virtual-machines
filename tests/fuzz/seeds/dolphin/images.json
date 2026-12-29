@@ -1,0 +1,1 @@
+{"images":[{"file":"/vm/one/disks/disk0.qcow2","otherPaths":["/link/one/disks/disk0.qcow2"],"vms":[{"uuid":"11111111-2222-4333-8444-555555555555","name":"one","folder":"/vm/one","asBase":true}]}],"folders":["/vm/one"],"watch":["/vm"],"marks":true}

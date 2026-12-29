@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+SPDX-FileCopyrightText: 2026 The plasma-virtual-machines authors
+SPDX-License-Identifier: GPL-2.0-or-later
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset=".55" stop-color="#f57f17"/><stop offset="1" stop-color="#d9480f"/></linearGradient>
+    <linearGradient id="window" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#fff0e0"/></linearGradient>
+    <linearGradient id="light" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset=".5" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#tile)"/>
+  <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#light)"/>
+  <rect x="46" y="25" width="60" height="44" rx="8" fill="#ffffff" fill-opacity=".30"/>
+  <rect x="35" y="37" width="62" height="46" rx="8" fill="#ffffff" fill-opacity=".50"/>
+  <rect x="23" y="50" width="65" height="49" rx="8" fill="#7a2e00" fill-opacity=".22"/>
+  <rect x="22" y="48" width="65" height="49" rx="8" fill="url(#window)"/>
+  <path d="M46.5 61.500v22a2.6 2.6 0 0 0 4 2.200l17.5-11a2.6 2.6 0 0 0 0-4.400l-17.5-11a2.6 2.6 0 0 0-4 2.200z" fill="#e8590c"/>
+</svg>

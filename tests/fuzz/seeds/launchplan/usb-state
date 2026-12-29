@@ -1,0 +1,20 @@
+{
+ "version": 1,
+ "vm": "a",
+ "devices": [
+  {
+   "id": "usbhost0",
+   "port": "1-2",
+   "node": "/dev/bus/usb/001/005",
+   "title": "x",
+   "vmPort": 4,
+   "choice": "usbdev0"
+  }
+ ],
+ "released": [
+  "usbdev1"
+ ],
+ "problems": {
+  "usbdev2": "no"
+ }
+}

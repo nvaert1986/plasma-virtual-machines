@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+SPDX-FileCopyrightText: 2026 The plasma-virtual-machines authors
+SPDX-License-Identifier: GPL-2.0-or-later
+-->
+<!-- The files of this application only (WIN-28). For those of others, whichever program is first in the alphabet
+     would open them, so that VirtualBox would lose its own. -->
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-plasma-virtual-machine">
+    <comment>virtual machine</comment>
+    <comment xml:lang="nl">virtuele machine</comment>
+    <generic-icon name="package-x-generic"/>
+    <glob pattern="*.pvm"/>
+  </mime-type>
+</mime-info>

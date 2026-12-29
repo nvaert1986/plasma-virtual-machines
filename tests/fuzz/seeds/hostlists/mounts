@@ -1,0 +1,2 @@
+ab8:1\30 22 8:1 / /data rw - ext4 /dev/a rw
+31 22 8:2 / /a\040b rw shared:1 - btrfs /dev/b rw

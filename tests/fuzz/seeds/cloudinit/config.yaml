@@ -1,0 +1,8 @@
+#cloud-config
+packages:
+  - htop
+write_files:
+  - path: /etc/x
+    content: |
+      a: b
+runcmd: [ls]

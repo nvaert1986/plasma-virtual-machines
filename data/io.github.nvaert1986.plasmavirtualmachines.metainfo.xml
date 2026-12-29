@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+SPDX-FileCopyrightText: 2026 The plasma-virtual-machines authors
+SPDX-License-Identifier: CC0-1.0
+-->
+<component type="desktop-application">
+  <id>io.github.nvaert1986.plasmavirtualmachines</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-2.0-or-later</project_license>
+  <name>Plasma Virtual Machines</name>
+  <name xml:lang="nl">Plasma Virtual Machines</name>
+  <summary>Create and run virtual machines with QEMU</summary>
+  <summary xml:lang="nl">Virtuele machines maken en uitvoeren met QEMU</summary>
+  <developer id="io.github.nvaert1986">
+    <name>The plasma-virtual-machines authors</name>
+  </developer>
+  <description>
+    <p>Plasma Virtual Machines creates and runs virtual machines on this computer. It works directly with QEMU, without a background service of its own and without administrator rights.</p>
+    <p xml:lang="nl">Plasma Virtual Machines maakt en draait virtuele machines op deze computer. De toepassing werkt rechtstreeks met QEMU, zonder eigen achtergronddienst en zonder beheerdersrechten.</p>
+    <ul>
+      <li>Install a system from an ISO file, or import a disk image from VirtualBox, VMware or Hyper-V</li>
+      <li xml:lang="nl">Installeer een systeem vanaf een ISO-bestand, of importeer een schijfimage van VirtualBox, VMware of Hyper-V</li>
+      <li>Use the screen and the serial console of the guest in the same window</li>
+      <li xml:lang="nl">Gebruik het scherm en de seriële console van de gast in hetzelfde venster</li>
+      <li>Work in full screen, or give each screen a window of its own</li>
+      <li xml:lang="nl">Werk in volledig scherm, of geef elk scherm een eigen venster</li>
+      <li>Copy text between the desktop and a guest, and let the guest follow the size of the window</li>
+      <li xml:lang="nl">Kopieer tekst tussen het bureaublad en een gast, en laat de gast de grootte van het venster volgen</li>
+      <li>Close the window while the virtual machines keep running</li>
+      <li xml:lang="nl">Sluit het venster terwijl de virtuele machines actief blijven</li>
+      <li>Do the same from the command line with plasma-vm</li>
+      <li xml:lang="nl">Doe hetzelfde vanaf de opdrachtregel met plasma-vm</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.nvaert1986.plasmavirtualmachines.desktop</launchable>
+  <url type="homepage">https://github.com/nvaert1986/plasma-virtual-machines</url>
+  <categories>
+    <category>System</category>
+    <category>Emulator</category>
+  </categories>
+  <content_rating type="oars-1.1"/>
+  <provides>
+    <binary>plasma-virtual-machines</binary>
+    <binary>plasma-vm</binary>
+  </provides>
+  <releases>
+    <release version="1.0.0~beta1" type="development" date="2026-12-29"/>
+    <release version="0.14.0" date="2026-12-29"/>
+    <release version="0.13.0" date="2026-12-29"/>
+    <release version="0.12.1" date="2026-12-28"/>
+    <release version="0.12.0" date="2026-12-27"/>
+    <release version="0.11.0" date="2026-12-27"/>
+    <release version="0.10.0" date="2026-12-26"/>
+    <release version="0.9.0" date="2026-12-25"/>
+    <release version="0.8.0" date="2026-12-25"/>
+    <release version="0.7.0" date="2026-12-25"/>
+    <release version="0.6.0" date="2026-12-25"/>
+    <release version="0.5.2" date="2026-12-24"/>
+    <release version="0.5.1" date="2026-12-24"/>
+    <release version="0.5.0" date="2026-12-23"/>
+    <release version="0.4.0" date="2026-12-23"/>
+    <release version="0.3.1" date="2026-12-23"/>
+    <release version="0.3.0" date="2026-12-23"/>
+    <release version="0.2.0" date="2026-12-23"/>
+  </releases>
+</component>

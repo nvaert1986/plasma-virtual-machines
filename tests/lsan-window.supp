@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: 2026 The plasma-virtual-machines authors
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+# KDE's message dialogs play the notification sound of the desktop. The notification is
+# still in progress when the short test program ends.
+leak:libKF6Notifications
+leak:libcanberra
+leak:libpulse
+# Konsole's component keeps a few objects of its own.
+leak:libkonsoleprivate
+# libosinfo 1.12.0 loses about 1 KB for every file that turns out not to be an ISO file. A
+# program of ten lines in C shows the same; for a real ISO file nothing is lost.
+leak:osinfo_media_create_from_location
+# OpenSSL keeps the algorithms that it loaded until the program ends.
+leak:libcrypto
+# What the driver of a graphics card keeps, see lsan-graphics.supp.
+leak:libEGL_mesa
+leak:libgallium
+leak:libEGL_nvidia
+leak:libnvidia
+leak:libdbus-1

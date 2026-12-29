@@ -1,0 +1,64 @@
+# Maintainer: nvaert1986 <25772781+nvaert1986@users.noreply.github.com>
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+pkgbase=plasma-virtual-machines
+pkgname=('plasma-virtual-machines' 'plasma-virtual-machines-dolphin-integrations')
+# A beta sorts below the real release as "1.0.0beta1"; the file is called "1.0.0-beta1".
+pkgver=1.0.0beta1
+_upver=1.0.0-beta1
+pkgrel=1
+pkgdesc='Virtual machines for one computer, directly on QEMU and KVM'
+arch=('x86_64')
+url='https://github.com/nvaert1986/plasma-virtual-machines'
+license=('GPL-2.0-or-later' 'CC0-1.0')
+makedepends=('cmake' 'ninja' 'gettext' 'extra-cmake-modules' 'wayland-protocols' 'kcompletion'
+	'qt6-base' 'wayland' 'libpipewire' 'libglvnd' 'libxkbcommon' 'libxcrypt' 'systemd-libs' 'glib2' 'libosinfo'
+	'karchive' 'kconfig' 'kconfigwidgets' 'kcoreaddons' 'kcrash' 'kdbusaddons' 'kguiaddons' 'ki18n' 'kio' 'knotifications' 'kparts'
+	'kstatusnotifieritem' 'kwidgetsaddons' 'kwindowsystem' 'kxmlgui')
+options=('!debug')
+# A source package (makepkg --allsource) has this file in it, so that everybody builds for the Qt that they have.
+# "make dist VERSION=1.0.0-beta1" in a copy of the repository makes it, and packaging/test/arch.sh fills in the sum.
+source=("$pkgbase-$_upver.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+	cmake -B build -S "$pkgbase-$_upver" -G Ninja \
+		-DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=None -DBUILD_TESTING=OFF \
+		-DKDE_INSTALL_LIBEXECDIR=lib
+	cmake --build build
+}
+
+package_plasma-virtual-machines() {
+	# The first group is linked. The second is started; the D-Bus display and the VirtIO adapter are the screen
+	# of the guests, and Arch has them in packages of their own. They need qemu-ui-opengl and
+	# qemu-hw-display-virtio-gpu without saying so: the display is then not offered, and QEMU 11.2 crashes.
+	depends=('glibc' 'libgcc' 'libstdc++' 'qt6-base' 'wayland' 'libpipewire' 'libglvnd' 'libxkbcommon' 'libxcrypt' 'systemd-libs' 'glib2' 'libosinfo'
+		'karchive' 'kconfig' 'kconfigwidgets' 'kcoreaddons' 'kcrash' 'kdbusaddons' 'kguiaddons' 'ki18n' 'kio' 'knotifications' 'kparts'
+		'kstatusnotifieritem' 'kwidgetsaddons' 'kwindowsystem' 'kxmlgui' 'hicolor-icon-theme'
+		'qemu-system-x86' 'qemu-ui-dbus' 'qemu-ui-opengl' 'qemu-hw-display-virtio-vga' 'qemu-hw-display-virtio-gpu' 'qemu-img' 'passt' 'systemd' 'polkit')
+	optdepends=('edk2-ovmf: UEFI and Secure Boot, which Microsoft Windows 11 needs'
+		'swtpm: a TPM 2.0, which Microsoft Windows 11 needs'
+		'virtiofsd: shared folders'
+		'qemu-audio-pipewire: sound of the guests'
+		'qemu-hw-display-qxl: the display adapter QXL, for Microsoft Windows XP and 7'
+		'kwallet: remembers the password of encrypted disks'
+		'qemu-hw-usb-host: USB devices of this computer in a guest'
+		'udisks2: whole physical disks in a guest, and the files on the disk of a guest'
+		'fuse3: the files on the disk of a guest'
+		'qemu-hw-display-virtio-vga-gl: 3D acceleration for Linux guests'
+		'hwdata: the names of the cards of this computer'
+		'networkmanager: an interface of this computer in an internal network')
+
+	# KDEInstallDirs gives all that has no name of its own that of the project.
+	DESTDIR="$pkgdir" cmake --install build --component plasma-virtual-machines
+	[ -x "$pkgdir/usr/bin/plasma-virtual-machines" ]
+}
+
+# The menus, the properties and the marks for Dolphin. It asks the application of the same version.
+package_plasma-virtual-machines-dolphin-integrations() {
+	pkgdesc='Virtual machines in the menus and properties of Dolphin'
+	depends=("plasma-virtual-machines=$pkgver" 'glibc' 'libstdc++' 'qt6-base' 'kcoreaddons' 'ki18n' 'kio' 'kwidgetsaddons'
+		'hicolor-icon-theme')
+
+	DESTDIR="$pkgdir" cmake --install build --component dolphin
+}

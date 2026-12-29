@@ -1,0 +1,25 @@
+#!/usr/bin/make -f
+# SPDX-FileCopyrightText: 2026 The plasma-virtual-machines authors
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+
+%:
+	dh $@ --buildsystem=cmake+ninja
+
+# The tests need a user session of systemd and a QEMU that may run; they are for the source tree.
+override_dh_auto_configure:
+	dh_auto_configure -- -DBUILD_TESTING=OFF
+
+# Two packages: KDEInstallDirs gives all that has no name of its own that of the project.
+override_dh_auto_install:
+	cd obj-$(DEB_HOST_GNU_TYPE) && DESTDIR=$(CURDIR)/debian/plasma-virtual-machines \
+		cmake --install . --component plasma-virtual-machines
+	cd obj-$(DEB_HOST_GNU_TYPE) && DESTDIR=$(CURDIR)/debian/plasma-virtual-machines-dolphin-integrations \
+		cmake --install . --component dolphin
+
+override_dh_auto_test:
+
+# The Wayland code uses an interface of Qt that is not public, and leaves no trace of it for dpkg-shlibdeps.
+override_dh_gencontrol:
+	dh_gencontrol -- -V'qt:Private=qt6-base-private-abi (= $(shell qmake6 -query QT_VERSION))'

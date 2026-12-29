@@ -1,0 +1,32 @@
+{
+  "description": "Invented firmware with Secure Boot",
+  "interface-types": [
+    "uefi"
+  ],
+  "mapping": {
+    "device": "flash",
+    "mode": "split",
+    "executable": {
+      "filename": "/opt/firmware/secure/code.qcow2",
+      "format": "qcow2"
+    },
+    "nvram-template": {
+      "filename": "/opt/firmware/secure/variables.qcow2",
+      "format": "qcow2"
+    }
+  },
+  "targets": [
+    {
+      "architecture": "x86_64",
+      "machines": [
+        "pc-q35-*"
+      ]
+    }
+  ],
+  "features": [
+    "secure-boot",
+    "enrolled-keys",
+    "requires-smm"
+  ],
+  "tags": []
+}

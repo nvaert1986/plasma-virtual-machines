@@ -1,0 +1,86 @@
+Source: plasma-virtual-machines
+Section: kde
+Priority: optional
+Maintainer: nvaert1986 <25772781+nvaert1986@users.noreply.github.com>
+Build-Depends: debhelper-compat (= 13),
+               dh-sequence-kf6,
+               cmake (>= 3.25),
+               extra-cmake-modules (>= 6.11.0),
+               gettext,
+               libcrypt-dev,
+               libegl-dev,
+               libglib2.0-dev,
+               libkf6archive-dev (>= 6.11.0),
+               libkf6completion-dev (>= 6.11.0),
+               libkf6config-dev (>= 6.11.0),
+               libkf6configwidgets-dev (>= 6.11.0),
+               libkf6coreaddons-dev (>= 6.11.0),
+               libkf6crash-dev (>= 6.11.0),
+               libkf6dbusaddons-dev (>= 6.11.0),
+               libkf6guiaddons-dev (>= 6.11.0),
+               libkf6i18n-dev (>= 6.11.0),
+               libkf6kio-dev (>= 6.11.0),
+               libkf6notifications-dev (>= 6.11.0),
+               libkf6parts-dev (>= 6.11.0),
+               libkf6statusnotifieritem-dev (>= 6.11.0),
+               libkf6widgetsaddons-dev (>= 6.11.0),
+               libkf6windowsystem-dev (>= 6.11.0),
+               libkf6xmlgui-dev (>= 6.11.0),
+               libgles-dev,
+               libosinfo-1.0-dev,
+               libpipewire-0.3-dev (>= 1.0),
+               libudev-dev,
+               libwayland-dev (>= 1.22),
+               libxkbcommon-dev (>= 1.5),
+               ninja-build,
+               pkgconf,
+               qt6-base-dev (>= 6.8.0),
+               qt6-base-private-dev (>= 6.8.0),
+               qt6-wayland-dev (>= 6.8.0),
+               wayland-protocols (>= 1.32)
+Standards-Version: 4.7.2
+Homepage: https://github.com/nvaert1986/plasma-virtual-machines
+Rules-Requires-Root: no
+
+Package: plasma-virtual-machines
+Architecture: amd64
+# The modules of QEMU for the screen of the guests are only recommended by QEMU itself. The gui package
+# has the sound through PipeWire, and is not needed for the rest.
+Depends: passt,
+         pkexec,
+         polkitd,
+         qemu-system-modules-opengl (>= 1:10.0),
+         qemu-system-x86 (>= 1:10.0),
+         qemu-utils (>= 1:10.0),
+         systemd,
+         ${misc:Depends},
+         ${qt:Private},
+         ${shlibs:Depends}
+Recommends: ovmf, pci.ids, qemu-system-gui, swtpm, swtpm-tools, udisks2, virtiofsd
+Suggests: fuse3,
+          network-manager,
+          plasma-virtual-machines-dolphin-integrations,
+          qemu-system-modules-spice,
+          virt-viewer
+Description: virtual machines for one computer, directly on QEMU and KVM
+ A manager for virtual machines on a single laptop or desktop with KDE Plasma.
+ It starts QEMU itself, as units of the systemd of the user, so there is no
+ background service and no libvirt.
+ .
+ It has a window with the screen of the guests, and the program plasma-vm for
+ the command line. Guests go from MS-DOS to current Linux and Microsoft
+ Windows, with UEFI, Secure Boot, a TPM, snapshots, USB devices, shared
+ folders, networks with VLANs, and import from other programs.
+
+Package: plasma-virtual-machines-dolphin-integrations
+Architecture: amd64
+Depends: dolphin,
+         plasma-virtual-machines (= ${binary:Version}),
+         ${misc:Depends},
+         ${shlibs:Depends}
+Recommends: fuse3, udisks2
+Description: virtual machines in the menus and properties of Dolphin
+ Adds virtual machines to the file manager Dolphin: menus for disk images, ISO
+ files and folders, a page in the properties of a disk image, a mark on images
+ that a virtual machine uses, and the files on the disk of a virtual machine
+ that is off.

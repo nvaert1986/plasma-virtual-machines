@@ -1,0 +1,31 @@
+{
+  "description": "Invented firmware for two chipsets",
+  "interface-types": [
+    "uefi"
+  ],
+  "mapping": {
+    "device": "flash",
+    "mode": "split",
+    "executable": {
+      "filename": "/opt/firmware/plain/code.fd",
+      "format": "raw"
+    },
+    "nvram-template": {
+      "filename": "/opt/firmware/plain/variables.fd",
+      "format": "raw"
+    }
+  },
+  "targets": [
+    {
+      "architecture": "x86_64",
+      "machines": [
+        "pc-q35-*",
+        "pc-i440fx-*"
+      ]
+    }
+  ],
+  "features": [
+    "acpi-s3"
+  ],
+  "tags": []
+}

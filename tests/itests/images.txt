@@ -1,0 +1,14 @@
+# Guest images for the boot tests.
+#
+# One line per image: <sha256>  <file name>  <url>  [<file inside the zip archive at that address>]
+# The first image is the default. Images are stored in $PVM_TEST_DIR/images and are
+# never written to; every test works on a throwaway overlay.
+#
+# Debian 13 "nocloud" cloud image: serial console, root login without a password.
+# Checked against the SHA-512 sum Debian publishes next to it on 2026-12-22. Whether it
+# behaves as the tests assume is confirmed by the first guest boot test run.
+f0f0feb398f6af34a3e14396a4a81b89c3a2de2561ad3cb7df01d824529efe5f  debian-13-nocloud-amd64-20261217-2695.qcow2  https://cloud.debian.org/images/cloud/trixie/20261217-2695/debian-13-nocloud-amd64-20261217-2695.qcow2
+#
+# FreeDOS 1.4, the boot floppy of the Floppy Edition. The archive was checked against the
+# SHA-256 sum in verify.txt of the FreeDOS site on 2026-12-23.
+552f7cbb0625960c050a3e682a4d2121cc2ffdfa9dc9d592ccd49edf179333dc  freedos-1.4-x86BOOT.img  https://download.freedos.org/1.4/FD14-FloppyEdition.zip  144m/x86BOOT.img

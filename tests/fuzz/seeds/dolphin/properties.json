@@ -1,0 +1,1 @@
+{"format":"qcow2","virtualSizeBytes":1073741824,"actualSizeBytes":200704,"encrypted":false,"backingFile":"/base.qcow2","snapshots":[{"name":"before","created":"2026-12-28T12:00:00"}],"vms":[]}

@@ -1,0 +1,20 @@
+# net0 (passt) daemonizes=yes ready=/run/user/1000/plasma-virtual-machines/golden/net0.sock log=/vms/golden/logs/net0.passt.log
+/usr/bin/passt
+--socket
+/run/user/1000/plasma-virtual-machines/golden/net0.sock
+--one-off
+--quiet
+--pid
+/run/user/1000/plasma-virtual-machines/golden/net0.passt.pid
+--log-file
+/vms/golden/logs/net0.passt.log
+# net1 (passt) daemonizes=yes ready=/run/user/1000/plasma-virtual-machines/golden/net1.sock log=/vms/golden/logs/net1.passt.log
+/usr/bin/passt
+--socket
+/run/user/1000/plasma-virtual-machines/golden/net1.sock
+--one-off
+--quiet
+--pid
+/run/user/1000/plasma-virtual-machines/golden/net1.passt.pid
+--log-file
+/vms/golden/logs/net1.passt.log

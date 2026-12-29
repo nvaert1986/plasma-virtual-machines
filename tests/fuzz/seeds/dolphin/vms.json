@@ -1,0 +1,1 @@
+{"vms":[{"name":"one","uuid":"11111111-2222-4333-8444-555555555555","state":"running","group":"Lab","template":false,"cdroms":[{"id":"cd0","file":"/iso/a.iso"}],"folder":"/vm/one"}],"problems":[]}

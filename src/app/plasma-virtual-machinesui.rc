@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+SPDX-FileCopyrightText: 2026 The plasma-virtual-machines authors
+SPDX-License-Identifier: GPL-2.0-or-later
+-->
+<gui name="plasma-virtual-machines" version="19"
+     xmlns="http://www.kde.org/standards/kxmlgui/1.0"
+     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+     xsi:schemaLocation="http://www.kde.org/standards/kxmlgui/1.0 http://www.kde.org/standards/kxmlgui/1.0/kxmlgui.xsd">
+  <MenuBar>
+    <Menu name="vm">
+      <text context="@title:menu">&amp;Virtual Machine</text>
+      <Action name="vm_new"/>
+      <Action name="vm_import"/>
+      <Action name="network_map"/>
+      <Separator/>
+      <Action name="vm_start"/>
+      <Action name="vm_start_throwaway"/>
+      <Action name="vm_shutdown"/>
+      <Action name="vm_poweroff"/>
+      <Action name="vm_pause"/>
+      <Action name="vm_resume"/>
+      <Action name="vm_reset"/>
+      <Separator/>
+      <Action name="vm_usb"/>
+      <Action name="vm_capture"/>
+      <Action name="vm_run"/>
+      <Separator/>
+      <Action name="vm_settings"/>
+      <Action name="vm_first_start"/>
+      <Action name="vm_rename"/>
+      <Action name="vm_group"/>
+      <Action name="vm_disks"/>
+      <Action name="vm_installed"/>
+      <Action name="vm_clone"/>
+      <Action name="vm_from_template"/>
+      <Action name="vm_make_template"/>
+      <Action name="vm_undo_template"/>
+      <Action name="vm_export"/>
+      <Action name="vm_browse"/>
+      <Action name="vm_open_folder"/>
+      <Action name="vm_delete"/>
+    </Menu>
+    <Menu name="screen">
+      <text context="@title:menu">S&amp;creen</text>
+      <Action name="screen_fullscreen"/>
+      <Action name="screen_window"/>
+      <Action name="screen_others"/>
+      <Action name="screen_viewer"/>
+      <Separator/>
+      <Action name="screen_scaling"/>
+      <Action name="screen_follow"/>
+      <Action name="screen_shortcuts"/>
+      <Separator/>
+      <Action name="screen_clipboard"/>
+      <Action name="screen_mute"/>
+      <Separator/>
+      <Action name="screen_keys"/>
+      <Action name="screen_save"/>
+    </Menu>
+    <Menu name="settings">
+      <text context="@title:menu">&amp;Settings</text>
+      <Action name="file_marks"/>
+      <Action name="sleep_pause"/>
+    </Menu>
+    <Menu name="help">
+      <text context="@title:menu">&amp;Help</text>
+      <Action name="check_computer"/>
+    </Menu>
+  </MenuBar>
+  <ToolBar name="mainToolBar">
+    <text context="@title:menu">Main Toolbar</text>
+    <Action name="vm_new"/>
+    <Separator/>
+    <Action name="vm_start"/>
+    <Action name="vm_shutdown"/>
+    <Action name="vm_pause"/>
+    <Action name="vm_resume"/>
+    <Separator/>
+    <Action name="vm_settings"/>
+    <Action name="screen_mute"/>
+    <Action name="screen_keys"/>
+    <Action name="screen_fullscreen"/>
+  </ToolBar>
+</gui>

@@ -1,0 +1,30 @@
+{
+    "KDE-KIO-Protocols": {
+        "vmfiles": {
+            "Class": ":internet",
+            "Icon": "drive-harddisk",
+            "deleting": false,
+            "input": "none",
+            "linking": false,
+            "listing": [
+                "Name",
+                "Type",
+                "Size",
+                "Date",
+                "AccessDate",
+                "Access",
+                "Owner",
+                "Group",
+                "Link"
+            ],
+            "makedir": false,
+            "maxInstances": 4,
+            "moving": false,
+            "opening": true,
+            "output": "filesystem",
+            "protocol": "vmfiles",
+            "reading": true,
+            "writing": false
+        }
+    }
+}

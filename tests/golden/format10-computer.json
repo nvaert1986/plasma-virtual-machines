@@ -1,0 +1,411 @@
+{
+    "cdroms": [
+        {
+            "bootIndex": 2,
+            "file": "/isos/cd0.iso",
+            "id": "cd0",
+            "unit": 0
+        }
+    ],
+    "cpu": {
+        "cores": 3,
+        "hyperv": false,
+        "model": "host",
+        "numa": false,
+        "sockets": 1,
+        "threads": 1,
+        "inUse": 0
+    },
+    "created": "2026-12-23T12:00:00Z",
+    "description": "",
+    "disks": [
+        {
+            "bootIndex": 1,
+            "bus": "virtio-blk",
+            "discard": false,
+            "file": "disks/disk0.qcow2",
+            "format": "qcow2",
+            "id": "disk0",
+            "pci": {
+                "bus": "rp2",
+                "function": 0,
+                "slot": 0
+            },
+            "readOnly": false,
+            "cache": "none",
+            "ssd": true,
+            "ioThread": true
+        },
+        {
+            "bus": "virtio-scsi",
+            "cache": "writethrough",
+            "discard": true,
+            "file": "disks/disk1.qcow2",
+            "format": "qcow2",
+            "id": "disk1",
+            "ioThread": true,
+            "readOnly": false,
+            "ssd": false,
+            "unit": 0
+        },
+        {
+            "bus": "sata",
+            "cache": "unsafe",
+            "discard": true,
+            "file": "disks/disk2.raw",
+            "format": "raw",
+            "id": "disk2",
+            "ioThread": false,
+            "readOnly": false,
+            "ssd": true,
+            "unit": 1
+        },
+        {
+            "id": "disk50",
+            "bus": "usb",
+            "file": "disks/stick.img",
+            "format": "raw",
+            "readOnly": false,
+            "discard": true,
+            "cache": "standard",
+            "ssd": false,
+            "ioThread": false,
+            "unit": 2
+        },
+        {
+            "id": "disk51",
+            "bus": "usb",
+            "file": "/iso/other stick.qcow2",
+            "format": "qcow2",
+            "readOnly": true,
+            "discard": true,
+            "cache": "standard",
+            "ssd": true,
+            "ioThread": false,
+            "unit": 3
+        },
+        {
+            "id": "disk52",
+            "bus": "virtio-blk",
+            "file": "/dev/disk/by-id/ata-Example_Disk_123",
+            "format": "raw",
+            "readOnly": false,
+            "discard": true,
+            "cache": "none",
+            "ssd": true,
+            "ioThread": false,
+            "pci": {
+                "bus": "rp7",
+                "slot": 0,
+                "function": 0
+            },
+            "physical": {
+                "sizeBytes": 500107862016,
+                "serial": "123"
+            }
+        },
+        {
+            "id": "disk53",
+            "bus": "sata",
+            "file": "/dev/disk/by-id/wwn-0x5000000000000001",
+            "format": "raw",
+            "readOnly": false,
+            "discard": true,
+            "cache": "standard",
+            "ssd": true,
+            "ioThread": false,
+            "unit": 5,
+            "physical": {
+                "sizeBytes": 1000204886016,
+                "serial": ""
+            }
+        }
+    ],
+    "extraArgs": [],
+    "floppies": [],
+    "formatVersion": 10,
+    "input": {
+        "tablet": true,
+        "usbController": "xhci",
+        "usbPorts": 15
+    },
+    "lifecycle": {
+        "autostart": false,
+        "shutdownTimeoutSec": 90,
+        "startOrder": 1,
+        "startDelaySec": 30,
+        "protected": true
+    },
+    "machine": {
+        "accel": "kvm",
+        "chipset": "q35",
+        "clock": "utc",
+        "firmware": "bios",
+        "pciPorts": [
+            {
+                "chassis": 1,
+                "function": 0,
+                "id": "rp0",
+                "slot": 2
+            },
+            {
+                "chassis": 2,
+                "function": 1,
+                "id": "rp1",
+                "slot": 2
+            },
+            {
+                "chassis": 3,
+                "function": 2,
+                "id": "rp2",
+                "slot": 2
+            },
+            {
+                "chassis": 4,
+                "function": 3,
+                "id": "rp3",
+                "slot": 2
+            },
+            {
+                "chassis": 5,
+                "function": 4,
+                "id": "rp4",
+                "slot": 2
+            },
+            {
+                "chassis": 6,
+                "function": 5,
+                "id": "rp5",
+                "slot": 2
+            },
+            {
+                "chassis": 7,
+                "function": 6,
+                "id": "rp6",
+                "slot": 2
+            },
+            {
+                "chassis": 8,
+                "function": 7,
+                "id": "rp7",
+                "slot": 2
+            },
+            {
+                "id": "rp8",
+                "slot": 3,
+                "function": 0,
+                "chassis": 9
+            },
+            {
+                "id": "rp9",
+                "slot": 3,
+                "function": 1,
+                "chassis": 10
+            },
+            {
+                "id": "rp10",
+                "slot": 3,
+                "function": 2,
+                "chassis": 11
+            },
+            {
+                "id": "rp11",
+                "slot": 3,
+                "function": 3,
+                "chassis": 12
+            },
+            {
+                "id": "rp12",
+                "slot": 3,
+                "function": 4,
+                "chassis": 13
+            },
+            {
+                "id": "rp13",
+                "slot": 3,
+                "function": 5,
+                "chassis": 14
+            },
+            {
+                "id": "rp14",
+                "slot": 3,
+                "function": 6,
+                "chassis": 15
+            },
+            {
+                "id": "rp15",
+                "slot": 3,
+                "function": 7,
+                "chassis": 16
+            }
+        ],
+        "version": "pc-q35-10.2"
+    },
+    "memory": {
+        "sizeMiB": 4097,
+        "balloon": {
+            "bus": "rp4",
+            "function": 0,
+            "slot": 0
+        },
+        "maximumMiB": 0
+    },
+    "name": "format10-computer",
+    "nics": [
+        {
+            "backend": {
+                "bridge": "br0",
+                "type": "bridge"
+            },
+            "cable": true,
+            "id": "net0",
+            "mac": "52:54:00:7a:10:00",
+            "model": "virtio-net",
+            "pci": {
+                "bus": "rp1",
+                "function": 0,
+                "slot": 0
+            },
+            "mtu": 9000
+        },
+        {
+            "backend": {
+                "type": "passt",
+                "forwards": []
+            },
+            "cable": true,
+            "id": "net1",
+            "mac": "52:54:00:7a:10:01",
+            "model": "e1000e",
+            "mtu": 1400,
+            "pci": {
+                "bus": "rp3",
+                "function": 0,
+                "slot": 0
+            }
+        }
+    ],
+    "os": "debian12",
+    "revision": 0,
+    "rng": {
+        "enabled": true,
+        "pci": {
+            "bus": "rp0",
+            "function": 0,
+            "slot": 0
+        }
+    },
+    "serials": [
+        {
+            "backend": "socket",
+            "id": "serial0",
+            "log": true
+        },
+        {
+            "backend": "host",
+            "device": "/dev/serial/by-id/usb-Example,1-port0",
+            "id": "serial1",
+            "log": false
+        }
+    ],
+    "sound": {
+        "model": "hda",
+        "output": "pipewire",
+        "microphone": true,
+        "pci": {
+            "bus": "pcie.0",
+            "slot": 27,
+            "function": 0
+        }
+    },
+    "tpm": {
+        "enabled": false
+    },
+    "uuid": "3c1b7a52-8f04-4d7e-a6c9-0b5e2d9f1a44",
+    "video": {
+        "model": "none",
+        "screens": 1
+    },
+    "scsi": {
+        "pci": {
+            "bus": "rp5",
+            "function": 0,
+            "slot": 0
+        }
+    },
+    "guestAgents": {
+        "spice": true,
+        "qemu": true,
+        "pci": {
+            "bus": "rp6",
+            "slot": 0,
+            "function": 0
+        }
+    },
+    "usbDevices": [
+        {
+            "id": "usbdev0",
+            "match": "device",
+            "vendor": "046d",
+            "product": "c52b",
+            "serial": "A,1",
+            "name": "Receiver"
+        },
+        {
+            "id": "usbdev1",
+            "match": "port",
+            "port": "3-1.4",
+            "name": ""
+        }
+    ],
+    "sharedFolders": [
+        {
+            "id": "share0",
+            "name": "work",
+            "path": "/home/user/My work, new",
+            "readOnly": false,
+            "way": "virtiofs",
+            "pci": {
+                "bus": "rp8",
+                "slot": 0,
+                "function": 0
+            }
+        },
+        {
+            "id": "share1",
+            "name": "music",
+            "path": "/srv/music",
+            "readOnly": true,
+            "way": "virtiofs",
+            "pci": {
+                "bus": "rp9",
+                "slot": 0,
+                "function": 0
+            }
+        },
+        {
+            "id": "share2",
+            "name": "old",
+            "path": "/srv/old, stuff",
+            "readOnly": false,
+            "way": "9p",
+            "pci": {
+                "bus": "rp10",
+                "slot": 0,
+                "function": 0
+            }
+        },
+        {
+            "id": "share3",
+            "name": "older",
+            "path": "/srv/older",
+            "readOnly": true,
+            "way": "9p",
+            "pci": {
+                "bus": "rp11",
+                "slot": 0,
+                "function": 0
+            }
+        }
+    ]
+}

@@ -1,0 +1,12 @@
+{
+    "KPlugin": {
+        "Icon": "io.github.nvaert1986.plasmavirtualmachines",
+        "MimeTypes": [
+            "application/octet-stream",
+            "inode/directory"
+        ],
+        "Name": "Plasma Virtual Machines",
+        "Name[nl]": "Plasma Virtual Machines"
+    },
+    "X-KDE-Show-In-Submenu": false
+}
