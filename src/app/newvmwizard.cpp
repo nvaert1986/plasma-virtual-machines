@@ -228,6 +228,8 @@ void NewVmWizard::buildSourcePage()
     layout->addWidget(m_confirmRaw);
     m_sourceMessage = makeMessage(page, u"sourcemessage"_s);
     layout->addWidget(m_sourceMessage);
+    buildConnectionBefore(page);
+    layout->addWidget(m_beforeArea);
     layout->addStretch();
 
     m_sourcePage = addPage(page, i18nc("@title:tab", "Source"));
@@ -235,6 +237,45 @@ void NewVmWizard::buildSourcePage()
     m_sourcePage->setIcon(QIcon::fromTheme(u"media-optical"_s));
     const QSignalBlocker isoBlocker(m_isoButton);
     m_isoButton->setChecked(true);
+}
+
+/// The question which connection the disk had (WIZ-13). The system on it often has no driver for another one.
+void NewVmWizard::buildConnectionBefore(QWidget *page)
+{
+    m_beforeArea = new QWidget(page);
+    auto *form = new QFormLayout(m_beforeArea);
+    form->setContentsMargins({});
+    m_before = new DropDown(m_beforeArea);
+    m_before->setObjectName("connectionbefore"_L1);
+    m_before->addItem(i18nc("@item:inlistbox the connection that a disk had", "I do not know"));
+    constexpr std::array Connections{DiskBus::Sata,
+                                     DiskBus::VirtioBlk,
+                                     DiskBus::VirtioScsi,
+                                     DiskBus::Nvme,
+                                     DiskBus::Ide,
+                                     DiskBus::LsiSas,
+                                     DiskBus::Lsi53c895a,
+                                     DiskBus::MegaSas,
+                                     DiskBus::Pvscsi};
+    for (const DiskBus bus : Connections) {
+        m_before->addItem(Hardware::label(bus), static_cast<int>(bus));
+    }
+    form->addRow(i18nc("@label:listbox", "Connection until now:"), m_before);
+    auto *hint =
+        new QLabel(i18n("How the disk was connected in the other program, where it is also called bus or controller. A system often does not start "
+                        "from another connection. In virt-manager, \"VirtIO\" is VirtIO Block. For a cloud image, or a virtual machine of generation 2 "
+                        "of Hyper-V, leave it at \"I do not know\"."),
+                   m_beforeArea);
+    hint->setWordWrap(true);
+    hint->setForegroundRole(QPalette::PlaceholderText);
+    hint->setAlignment(Qt::AlignTop | Qt::AlignLeading);
+    m_before->setAccessibleDescription(hint->text());
+    form->addRow(QString(), hint);
+    connect(m_before, &QComboBox::currentIndexChanged, this, [this] {
+        // The last answer counts, also after a choice on the page with devices.
+        m_edited.remove(Choice::Disk);
+        applyHardware();
+    });
 }
 
 void NewVmWizard::buildSystemPage()
@@ -558,6 +599,17 @@ QString NewVmWizard::sourceFile() const
     return local.isEmpty() ? QString() : QDir::cleanPath(local);
 }
 
+bool NewVmWizard::isInstalled() const
+{
+    return source() == Source::Import || source() == Source::InPlace;
+}
+
+std::optional<DiskBus> NewVmWizard::connectionBefore() const
+{
+    const QVariant chosen = m_before->currentData();
+    return isInstalled() && chosen.isValid() ? std::optional(static_cast<DiskBus>(chosen.toInt())) : std::nullopt;
+}
+
 void NewVmWizard::sourceChanged()
 {
     if (m_summaryPage == nullptr) {
@@ -568,6 +620,7 @@ void NewVmWizard::sourceChanged()
     m_confirmRaw->setChecked(false);
     const Source kind = source();
     m_file->setVisible(kind != Source::Empty);
+    m_beforeArea->setVisible(isInstalled());
     m_file->setNameFilters(kind == Source::Iso
                                ? QStringList{i18nc("@item:inlistbox file filter", "ISO files") + u" (*.iso *.ISO *.img)"_s,
                                              i18nc("@item:inlistbox file filter", "All files") + u" (*)"_s}
@@ -614,7 +667,8 @@ void NewVmWizard::sourceChanged()
                 }
             });
     }
-    updateInstallationPage();
+    // A disk with a system on it can need other hardware than an empty one. This also looks at the page of the installation.
+    applyHardware();
     updateSourcePage();
     scheduleCheck();
 }
@@ -763,7 +817,10 @@ void NewVmWizard::applyHardware()
         return;
     }
     const std::optional<OsEntry> system = chosenSystem();
-    const HardwareProfile recommended = system ? Profiles::hardware(*system, !driversFile().isEmpty()) : Profiles::hardware(QString(), false);
+    HardwareProfile recommended = system ? Profiles::hardware(*system, !driversFile().isEmpty()) : Profiles::hardware(QString(), false);
+    if (isInstalled()) {
+        Profiles::fitToInstalledDisk(recommended, system, connectionBefore());
+    }
     HardwareProfile next = recommended;
     const auto keep = [this, &next](Choice choice, auto member) {
         if (m_edited.contains(choice)) {
@@ -851,11 +908,14 @@ QStringList NewVmWizard::devicesNotes(bool warnings) const
     if (!warnings && !m_adapted.isEmpty()) {
         texts.append(i18n("This machine type cannot have everything. Changed: %1.", m_adapted.join(u", "_s)));
     }
-    const QList<Profiles::DriverNote> notes = Profiles::driverNotes(*system, m_hardware.disk, m_hardware.nic, !drivers.isEmpty());
+    const QList<Profiles::DriverNote> notes = Profiles::driverNotes(*system, m_hardware.disk, m_hardware.nic, !drivers.isEmpty(), isInstalled());
     for (const Profiles::DriverNote &note : notes) {
         if (note.isWarning == warnings) {
             texts.append(note.text);
         }
+    }
+    if (const QString note = isInstalled() ? Profiles::connectionNote(system, m_hardware.disk, connectionBefore()) : QString(); warnings && !note.isEmpty()) {
+        texts.append(note);
     }
     if (const QString note = Hardware::startNote(m_hardware.disk, m_hardware.firmware); warnings && !note.isEmpty()) {
         texts.append(note);

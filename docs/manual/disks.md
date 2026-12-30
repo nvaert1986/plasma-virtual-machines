@@ -113,8 +113,13 @@ the driver, and then change the first one.
 ## Disks from VirtualBox, VMware and Hyper-V
 
 Choose **Copy an existing disk image** in the wizard, or **Add > Copy of a Disk Image…** in the settings. VDI, VMDK, VHD,
-VHDX, qcow2 and raw files work. The original is not changed. Use the same firmware (BIOS or UEFI) as before, and
-SATA or IDE for the first start.
+VHDX, qcow2 and raw files work. The original is not changed. Use the same firmware (BIOS or UEFI) as before.
+
+The wizard asks under **Connection until now** how the disk was connected in the other program. Choose the same, because the system on
+it often has no driver for another connection. In virt-manager, "VirtIO" is VirtIO Block. When you do not know it, leave it at **I do
+not know**: Microsoft Windows then gets SATA or IDE. On the command line it is `--disk-bus`:
+
+    plasma-vm create old-pc --os win10 --import old-pc.vmdk --disk-bus sata
 
 ## Whole physical disks
 

@@ -6,6 +6,7 @@
 #include "config/vmconfig.h"
 
 #include <QJsonObject>
+#include <QLatin1StringView>
 #include <QList>
 #include <QString>
 #include <QStringList>
@@ -22,6 +23,10 @@ struct MemoryModule {
 
     friend bool operator==(const MemoryModule &, const MemoryModule &) = default;
 };
+
+/// "Mode-based execute control": other rights to execute for the kernel and for programs, in the page tables of a
+/// hypervisor. The name in QEMU, which knows it from 11.0 on.
+inline constexpr QLatin1StringView Mbec{"vmx-mbec"};
 
 /// What a command line depends on besides the configuration (GEN-1).
 struct GenContext {
@@ -44,6 +49,8 @@ struct GenContext {
     unsigned int groupId = 1000;
     /// With 3D acceleration: the graphics card that draws, such as /dev/dri/renderD128 (GL-2).
     QString renderNode = {};
+    /// Hides one function of nested virtualization, with which Microsoft Windows does not start (HW-22).
+    bool withoutMbec = false;
     /// Nothing of this run is kept (THR-1): the guest writes into the folder throwawayDir().
     bool throwaway = false;
 };

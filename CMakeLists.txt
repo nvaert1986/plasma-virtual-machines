@@ -5,10 +5,10 @@ cmake_minimum_required(VERSION 3.25)
 
 project(plasma-virtual-machines VERSION 1.0.0 LANGUAGES C CXX)
 # Empty for a real release. CMake itself knows only numbers.
-set(PVM_PRERELEASE "beta1")
+set(PVM_PRERELEASE "beta2")
 
 set(QT_MIN_VERSION "6.8.0")
-set(KF_MIN_VERSION "6.11.0")
+set(KF_MIN_VERSION "6.13.0")
 
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)

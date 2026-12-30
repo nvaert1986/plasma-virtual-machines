@@ -20,6 +20,7 @@
 #include "lifecycle/throwaway.h"
 #include "lifecycle/usbcontrol.h"
 #include "manage/encrypteddisks.h"
+#include "osinfo/oslist.h"
 #include "qemu/commandline.h"
 #include "qmp/qmpclient.h"
 #include "registry/localaccess.h"
@@ -308,6 +309,12 @@ UnitState stateOrAbsent(const QString &unit)
     return Systemd::state(unit).value_or(UnitState::Absent);
 }
 
+bool isMicrosoftWindows(const VmConfig &config)
+{
+    const std::optional<OsEntry> system = OsList::find(config.os);
+    return config.cpu.hyperv || (system && system->family == OsFamily::Windows);
+}
+
 } // namespace
 
 QString toString(VmState state)
@@ -350,6 +357,8 @@ GenContext generationContext(const VmConfig &config, const QString &folder, cons
     // An unusable QEMU is reported by the preflight checks, not here.
     if (const Result<QemuInfo> qemu = QemuProbe::cached(Paths::qemuBinary())) {
         context.dbusDisplay = qemu->hasDbusDisplay();
+        // An older QEMU refuses to start with a name that it does not know.
+        context.withoutMbec = config.machine.accel == Accel::Kvm && isMicrosoftWindows(config) && qemu->cpuFunctions.contains(Mbec);
     }
     if (config.video.acceleration) {
         context.renderNode = HostCards::renderNode(config.video, HostCards::renderers(HostUse::thisComputer()));

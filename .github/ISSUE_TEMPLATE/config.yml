@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: When something fails
+    url: https://github.com/nvaert1986/plasma-virtual-machines/blob/main/docs/manual/problems.md
+    about: Known problems and what to do about them.
+  - name: Manual
+    url: https://github.com/nvaert1986/plasma-virtual-machines/blob/main/docs/manual/index.md
+    about: How everything works, also in Dutch.

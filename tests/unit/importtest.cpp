@@ -445,6 +445,45 @@ private Q_SLOTS:
             }
         }
 
+        // As in real files of Windows Server 2025: older network cards, a VLAN and a TPM have places of their own.
+        const auto shown = [](const InventedHyperV::Entries &entries) {
+            const Result<HyperVTree> tree = HyperVTree::fromVmcx(InventedHyperV::binary(entries));
+            return tree ? ForeignVm::fromHyperV(*tree) : Result<ForeignVm>(fail(tree.error()));
+        };
+        const QString old = u"_cccccccc-0000-4000-8000-000000000003_/ethernet_card"_s;
+        InventedHyperV::Entries first = hyperVMachine(1);
+        first[5].second = 4;
+        first.append({{u"manifest/vdev004/device"_s, u"cccccccc-0000-4000-8000-000000000003"_s},
+                      {u"manifest/vdev004/instance"_s, u"cccccccc-0000-4000-8000-000000000003"_s},
+                      {old + u"0/is_attached"_s, true},
+                      {old + u"0/isconnected"_s, false},
+                      {old + u"0/mac_address"_s, QString()},
+                      {old + u"0/connection/altswitchname"_s, QString()},
+                      {old + u"1/is_attached"_s, true},
+                      {old + u"1/mac_address"_s, u"00-15-5D-01-02-04"_s},
+                      {old + u"1/connection/altswitchname"_s, u"Workshop"_s},
+                      {old + u"2/is_attached"_s, false},
+                      {old + u"2/mac_address"_s, QString()}});
+        const Result<ForeignVm> withOld = shown(first);
+        QVERIFY2(withOld.has_value(), qPrintable(withOld ? QString() : withOld.error().fullText()));
+        QCOMPARE(withOld->nics.size(), 3);
+        QCOMPARE(withOld->nics.at(0).network, u"Office"_s);
+        QVERIFY(withOld->nics.at(1).link == ForeignVm::Link::None && withOld->nics.at(1).mac.isEmpty());
+        QVERIFY(withOld->nics.at(2).link == ForeignVm::Link::Bridged && withOld->nics.at(2).network == "Workshop"_L1);
+        QCOMPARE(withOld->nics.at(2).mac, u"00155D010204"_s);
+        QVERIFY(!withOld->tpm && !withOld->isTpmUnknown && !withOld->nics.at(0).hasVlan);
+
+        InventedHyperV::Entries later = hyperVMachine(2);
+        later.append({{u"properties/version"_s, 0x0c00},
+                      {u"_bbbbbbbb-0000-4000-8000-000000000002_/Connection/Feature_952C5004-4465-451C-8CB8-FA9AB382B773/Flags"_s, 0}});
+        QVERIFY(!shown(later)->tpm && !shown(later)->isTpmUnknown && shown(later)->nics.at(0).hasVlan);
+        later.append({u"security/settings/tpm_enabled"_s, true});
+        QVERIFY(shown(later)->tpm && !shown(later)->isTpmUnknown);
+        QVERIFY(writeFileAtomic(file + u".vmcx"_s, InventedHyperV::binary(later)).has_value());
+        const Result<VmImport::Preview> secured = VmImport::inspect(file + u".vmcx"_s);
+        QVERIFY(secured && secured->leftOut.join(u' ').contains(u"VLAN"_s) && secured->changed.join(u' ').contains(u"empty TPM"_s));
+        QVERIFY(!secured->leftOut.join(u' ').contains(u"BitLocker"_s));
+
         // COPY-15, and files that are damaged or not finished.
         const QStringList before = inLocation();
         const auto refuses = [this, &file](const QByteArray &data, const QString &reason) {

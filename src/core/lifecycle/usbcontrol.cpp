@@ -25,15 +25,18 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QScopeGuard>
 #include <QSocketNotifier>
 #include <QTimer>
 
 #include <algorithm>
+#include <array>
 #include <cstdio>
 #include <functional>
 #include <libudev.h>
 #include <memory>
 #include <ranges>
+#include <unistd.h>
 
 using namespace Qt::StringLiterals;
 
@@ -208,7 +211,24 @@ public:
             ++number;
         }
         const QString id = u"usbhost%1"_s.arg(number);
-        const Result<QList<PlugCommand>> commands = PlugCommands::fromArguments(CommandLine::usbDeviceArguments(id, device.node, port));
+        const Result<int> file = UsbDevices::openForGuest(device, source);
+        if (!file) {
+            return fail(file.error());
+        }
+        const auto closeFile = qScopeGuard([&file] {
+            ::close(*file);
+        });
+        const std::array<int, 1> files{*file};
+        const Result<QJsonValue> passed = m_client.execute(u"add-fd"_s, {}, QmpTimeoutMs, files);
+        if (!passed) {
+            return fail(passed.error());
+        }
+        const int set = passed->toObject().value("fdset-id"_L1).toInt();
+        // QEMU has a copy of its own as soon as it has the device, and lets go of it together with the device.
+        const auto forgetFile = qScopeGuard([this, set] {
+            (void)m_client.execute(u"remove-fd"_s, {{u"fdset-id"_s, set}}, QmpTimeoutMs);
+        });
+        const Result<QList<PlugCommand>> commands = PlugCommands::fromArguments(CommandLine::usbDeviceArguments(id, u"/dev/fdset/%1"_s.arg(set), port));
         if (!commands) {
             return fail(commands.error());
         }

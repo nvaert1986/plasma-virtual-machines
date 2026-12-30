@@ -58,5 +58,6 @@ only** when it does not have to write.
 **USB Devices** in the menu Virtual Machine gives a device to the guest for now. On the page USB Devices of the
 settings you choose devices for every start.
 
-Your computer cannot use the device meanwhile. Unmount a stick here first. Your user needs
+Your computer cannot use the device meanwhile. That also holds for a program that has it open, such as GnuPG with a security key: it
+loses the device. Unmount a stick here first. Your user needs
 rights on the device, which most desktops only give for sticks, cards and phones; the message says what is missing.

@@ -7,6 +7,7 @@
 
 #include "config/hardware.h"
 #include "config/vmstore.h"
+#include "host/qemuprobe.h"
 #include "inventedhost.h"
 #include "inventedmedia.h"
 #include "lifecycle/launchplan.h"
@@ -32,6 +33,7 @@
 #include <QTest>
 #include <QTimeZone>
 
+#include <algorithm>
 #include <clocale>
 
 #include <sys/socket.h>
@@ -688,6 +690,19 @@ private Q_SLOTS:
         const Outcome imported = run({u"create"_s, u"cds"_s, u"--import"_s, source, u"--nic"_s, u"none"_s, u"--video"_s, u"virtio"_s});
         QVERIFY2(imported.exitCode == 0, qPrintable(imported.err));
         QVERIFY(QFileInfo(folderOf(u"cds/disks/disk0.qcow2"_s)).isFile());
+
+        // WIZ-13: a CD with drivers does not put them in a system that is on the disk already.
+        const QString drivers = m_home.filePath(u"virtio-win.iso"_s);
+        TestSupport::writeTestFile(drivers, "iso");
+        const QStringList
+            installed{u"create"_s, u"old"_s, u"--import"_s, source, u"--os"_s, u"win10"_s, u"--firmware"_s, u"bios"_s, u"--drivers-iso"_s, drivers};
+        const Outcome kept = run(installed);
+        QVERIFY2(kept.exitCode == 0 && !kept.out.contains(u"installer"_s), qPrintable(kept.out + kept.err));
+        QVERIFY(VmStore::load(folderOf(u"old"_s))->disks.constFirst().bus == DiskBus::Sata);
+        QCOMPARE(run({u"delete"_s, u"old"_s, u"--yes"_s}).exitCode, 0);
+        QCOMPARE(run(installed + QStringList{u"--disk-bus"_s, u"virtio-blk"_s}).exitCode, 0);
+        QVERIFY(VmStore::load(folderOf(u"old"_s))->disks.constFirst().bus == DiskBus::VirtioBlk);
+        QCOMPARE(run({u"delete"_s, u"old"_s, u"--yes"_s}).exitCode, 0);
         QCOMPARE(run({u"disk"_s, u"import"_s, u"cds"_s, source}).exitCode, 0);
 
         const QString iso = m_home.filePath(u"some.iso"_s);
@@ -788,6 +803,20 @@ private Q_SLOTS:
         const Outcome shell = run({u"show-command"_s, u"t1"_s, u"--shell"_s});
         QCOMPARE(shell.exitCode, 0);
         QCOMPARE(shell.out.count(u'\n'), 3);
+
+        // HW-22: only for Microsoft Windows, and only when QEMU knows the name.
+        const auto processor = [this](const QString &vm) {
+            const QJsonArray arguments = run({u"show-command"_s, vm, u"--json"_s}).json().value("qemu"_L1).toArray();
+            const auto option = std::ranges::find(arguments, QJsonValue(u"-cpu"_s));
+            return option == arguments.end() ? QString() : (option + 1)->toString();
+        };
+        const Outcome made = run({u"create"_s, u"mbec"_s, u"--os"_s, u"win11"_s, u"--disk"_s, u"64M"_s});
+        QVERIFY2(made.exitCode == 0, qPrintable(made.err));
+        const Result<QemuInfo> info = QemuProbe::cached(Paths::qemuBinary());
+        QVERIFY(info.has_value());
+        QCOMPARE(processor(u"mbec"_s).contains(u"vmx-mbec=off"_s), info->cpuFunctions.contains(u"vmx-mbec"_s));
+        QVERIFY(!processor(u"t1"_s).contains(u"mbec"_s));
+        QCOMPARE(run({u"delete"_s, u"mbec"_s, u"--yes"_s}).exitCode, 0);
     }
 
     void status()

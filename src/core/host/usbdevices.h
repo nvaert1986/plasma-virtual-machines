@@ -16,7 +16,12 @@ namespace PlasmaVm::UsbDevices
 {
 
 /// Things that this computer misses when a VM has the device (USB-6).
-enum class Role { Keyboard, Mouse, Network, Bluetooth };
+enum class Role {
+    Keyboard,
+    Mouse,
+    Network,
+    Bluetooth
+};
 
 struct Device {
     int bus = 0;
@@ -58,6 +63,13 @@ struct Device {
 [[nodiscard]] QString inUse(const Device &device, const HostUse::State &state);
 /// What stops working here while a VM has the device; empty when nothing important does (USB-6).
 [[nodiscard]] QString consequence(const Device &device);
+
+/// The interfaces that no driver of the kernel has: those that a program holds, such as GnuPG with a smart card, and free ones.
+[[nodiscard]] QList<int> interfacesOfPrograms(const Device &device, const HostUse::Source &source);
+/// Opens the device for QEMU, and takes those interfaces away from programs of this computer. QEMU cannot do that, and
+/// the guest then has a device that does nothing. They stay taken as long as the file is open, also in QEMU.
+/// The file belongs to the caller.
+[[nodiscard]] Result<int> openForGuest(const Device &device, const HostUse::Source &source);
 
 /// What to do when the user has no rights on that file, and otherwise an empty text (USB-8).
 [[nodiscard]] QString rightsProblem(const Device &device);

@@ -3,13 +3,13 @@
 #
 # rpmbuild -ba --define "_sourcedir $PWD" plasma-virtual-machines.spec
 
-%global kf_min 6.11.0
+%global kf_min 6.13.0
 %global qt_min 6.8.0
 # The version as the project writes it. rpm needs "~" to sort a beta below the real release.
-%global upver 1.0.0-beta1
+%global upver 1.0.0-beta2
 
 Name:           plasma-virtual-machines
-Version:        1.0.0~beta1
+Version:        1.0.0~beta2
 Release:        1%{?dist}
 Summary:        Virtual machines for one computer, directly on QEMU and KVM
 License:        GPL-2.0-or-later AND CC0-1.0
@@ -148,5 +148,8 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/*.metainfo.xml
 %license LICENSES/*
 
 %changelog
+* Wed Dec 30 2026 nvaert1986 <25772781+nvaert1986@users.noreply.github.com> - 1.0.0~beta2-1
+- Second beta: repairs for existing disks, Microsoft Windows on new kernels, USB devices and PCI cards
+
 * Tue Dec 29 2026 nvaert1986 <25772781+nvaert1986@users.noreply.github.com> - 1.0.0~beta1-1
 - First package for Fedora

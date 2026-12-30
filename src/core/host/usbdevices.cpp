@@ -10,8 +10,13 @@
 #include <QFileInfo>
 
 #include <algorithm>
+#include <cerrno>
+#include <cstring>
+#include <fcntl.h>
 #include <libudev.h>
+#include <linux/usbdevice_fs.h>
 #include <memory>
+#include <sys/ioctl.h>
 #include <unistd.h>
 
 using namespace Qt::StringLiterals;
@@ -27,8 +32,8 @@ QString hexadecimal(const QString &file, int digits)
 {
     const QString text = HostUse::readLine(file);
     const bool valid = text.size() == digits && std::ranges::all_of(text, [](QChar c) {
-        return (c >= u'0' && c <= u'9') || (c >= u'a' && c <= u'f');
-    });
+                           return (c >= u'0' && c <= u'9') || (c >= u'a' && c <= u'f');
+                       });
     return valid ? text : QString();
 }
 
@@ -211,11 +216,46 @@ QString consequence(const Device &device)
             texts.append(i18n("This is a network card. This computer loses the connections over it as long as the virtual machine has it."));
             break;
         case Role::Bluetooth:
-            texts.append(i18n("This is a Bluetooth adapter. This computer loses everything that is connected over Bluetooth as long as the virtual machine has it."));
+            texts.append(
+                i18n("This is a Bluetooth adapter. This computer loses everything that is connected over Bluetooth as long as the virtual machine has it."));
             break;
         }
     }
     return texts.join(u' ');
+}
+
+QList<int> interfacesOfPrograms(const Device &device, const HostUse::Source &source)
+{
+    // The driver that the kernel names for an interface that a program has.
+    constexpr auto OfPrograms = "usbfs"_L1;
+    QList<int> interfaces;
+    const QDir folder(source.root + device.path);
+    const QStringList names = folder.entryList({device.port + u":*"_s}, QDir::Dirs | QDir::NoDotAndDotDot);
+    for (const QString &name : names) {
+        const QString place = folder.filePath(name);
+        const QString number = hexadecimal(place + u"/bInterfaceNumber"_s, 2);
+        const QString driver = QFileInfo(QFile::symLinkTarget(place + u"/driver"_s)).fileName();
+        if (!number.isEmpty() && (driver.isEmpty() || driver == OfPrograms)) {
+            interfaces.append(number.toInt(nullptr, 16));
+        }
+    }
+    return interfaces;
+}
+
+Result<int> openForGuest(const Device &device, const HostUse::Source &source)
+{
+    const int file = ::open(QFile::encodeName(device.node).constData(), O_RDWR | O_CLOEXEC);
+    if (file < 0) {
+        return fail(ErrorCode::Io, i18n("Cannot open %1 (%2): %3", title(device), device.node, QString::fromLocal8Bit(std::strerror(errno))));
+    }
+    const QList<int> interfaces = interfacesOfPrograms(device, source);
+    for (const int interface : interfaces) {
+        usbdevfs_disconnect_claim claim{};
+        claim.interface = static_cast<unsigned int>(interface);
+        // Without success nothing is lost: QEMU then tries it in its own way.
+        (void)::ioctl(file, USBDEVFS_DISCONNECT_CLAIM, &claim);
+    }
+    return file;
 }
 
 QString rightsProblem(const Device &device)
@@ -236,7 +276,8 @@ QString speedProblem(const Device &device, UsbController controller)
         return i18n("The USB 2 controller of the virtual machine takes no slow devices such as keyboards and mice. Choose USB 3 or USB 1 in its settings.");
     }
     if (controller == UsbController::Uhci && device.speed > 12) {
-        return i18n("The USB 1 controller of the virtual machine is too slow for this device. Choose USB 2 or USB 3 in its settings, when its system knows that.");
+        return i18n(
+            "The USB 1 controller of the virtual machine is too slow for this device. Choose USB 2 or USB 3 in its settings, when its system knows that.");
     }
     return {};
 }

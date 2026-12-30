@@ -8,6 +8,7 @@ Begin met **Help > Deze computer controleren…**, of `plasma-vm doctor`. Daar s
 | Geen toegang tot /dev/kvm | Uw gebruiker moet in de groep `kvm` zitten. Meld u daarna opnieuw aan |
 | De gast hangt terwijl VirtualBox draait | VirtualBox en KVM kunnen elkaar storen. Gebruik er één tegelijk |
 | Het scherm blijft zwart na de start | Wacht een minuut en kijk dan in het tabblad Seriële console. Na de keuze van een andere grafische adapter heeft de gast er mogelijk geen stuurprogramma voor |
+| Microsoft Windows toont bij elke start een blauw herstelscherm, bijvoorbeeld met 0xc0000225 of 0xc0000001, met kernel 7.2 of nieuwer | Als de schijf de juiste aansluiting heeft, komt dit door de eigen virtualisatie van Microsoft Windows (geheugenintegriteit, Credential Guard, Hyper-V). Met QEMU 11 of nieuwer voorkomt de toepassing dit. Zet met een oudere QEMU *Geneste virtualisatie* uit op de pagina **Geavanceerd**. WSL 2, Hyper-V en geheugenintegriteit werken dan niet in de gast |
 | "No bootable device" | Controleer de pagina Opstartvolgorde, en of de firmware die is waarmee het systeem is geïnstalleerd: BIOS of UEFI |
 | Het installatieprogramma van Microsoft Windows vindt geen schijf | Laad het stuurprogramma, zie [Microsoft Windows](windows.md) |
 | Linux stopt met "Gave up waiting for root file system device" | Na een wijziging van de schijfaansluiting of de IOMMU mist de initramfs het stuurprogramma. Zet de wijziging terug, zie [Schijven](disks.md) en [Wijzigingen en bijzondere opties](advanced.md) |

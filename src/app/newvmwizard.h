@@ -114,6 +114,7 @@ private:
     };
 
     void buildSourcePage();
+    void buildConnectionBefore(QWidget *page);
     void buildSystemPage();
     void buildInstallationPage();
     void buildHardwarePage();
@@ -122,6 +123,10 @@ private:
 
     [[nodiscard]] Source source() const;
     [[nodiscard]] QString sourceFile() const;
+    /// The disk image has a system already.
+    [[nodiscard]] bool isInstalled() const;
+    /// The connection that the disk had in the other program. Nothing when the user does not know.
+    [[nodiscard]] std::optional<DiskBus> connectionBefore() const;
     void sourceChanged();
     void showSourceInfo(const SourceInfo &info);
     void updateSourcePage();
@@ -165,6 +170,8 @@ private:
     KUrlRequester *m_file = nullptr;
     QCheckBox *m_confirmRaw = nullptr;
     KMessageWidget *m_sourceMessage = nullptr;
+    QWidget *m_beforeArea = nullptr;
+    QComboBox *m_before = nullptr;
 
     OsSelector *m_system = nullptr;
     QLineEdit *m_name = nullptr;

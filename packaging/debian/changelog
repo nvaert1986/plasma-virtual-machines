@@ -1,3 +1,10 @@
+plasma-virtual-machines (1.0.0~beta2-1) unstable; urgency=medium
+
+  * Second beta: repairs for existing disks, Microsoft Windows on new kernels,
+    USB devices and PCI cards.
+
+ -- nvaert1986 <25772781+nvaert1986@users.noreply.github.com>  Wed, 30 Dec 2026 12:00:00 +0100
+
 plasma-virtual-machines (1.0.0~beta1-1) unstable; urgency=medium
 
   * First package for Debian.

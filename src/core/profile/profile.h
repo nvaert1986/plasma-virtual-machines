@@ -59,8 +59,15 @@ struct DriverNote {
 
     friend bool operator==(const DriverNote &, const DriverNote &) = default;
 };
-/// @p driversCd: a CD with the virtio drivers is in the second CD drive.
-[[nodiscard]] QList<DriverNote> driverNotes(const OsEntry &os, DiskBus disk, NicModel nic, bool driversCd);
+/// @p driversCd: a CD with the virtio drivers is in the second CD drive. @p isInstalled: the disk has the system already,
+/// so nothing is said about installing on it.
+[[nodiscard]] QList<DriverNote> driverNotes(const OsEntry &os, DiskBus disk, NicModel nic, bool driversCd, bool isInstalled = false);
+
+/// Changes @p profile for a disk that has a system already (WIZ-13). @p before: the connection that it had, when that is known.
+/// Without it, a CD with drivers changes nothing for the disk, because the installed system does not have those drivers yet.
+void fitToInstalledDisk(HardwareProfile &profile, const std::optional<OsEntry> &os, std::optional<DiskBus> before);
+/// What to tell the user when a disk with a system gets another connection than it had, and otherwise an empty text.
+[[nodiscard]] QString connectionNote(const std::optional<OsEntry> &os, DiskBus disk, std::optional<DiskBus> before);
 
 /// What a disk or network card that is added to an existing VM gets: the same as what it
 /// has already, otherwise what suits its system (SET-7).

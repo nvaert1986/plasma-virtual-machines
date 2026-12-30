@@ -317,6 +317,9 @@ void translateNic(const ForeignVm::Nic &nic, qsizetype index, Chipset chipset, c
                                            Hardware::label(made.model),
                                            nic.type.isEmpty() ? i18nc("kind of a network card", "unknown") : nic.type));
     }
+    if (nic.hasVlan) {
+        result.preview.leftOut.append(i18n("%1: the VLAN of its switch port", name));
+    }
     switch (nic.link) {
     case ForeignVm::Link::Nat:
         for (const PortForward &forward : nic.forwards) {
@@ -832,7 +835,7 @@ Translation translate(const ForeignVm &vm, const QList<OsEntry> &systems)
             i18n("The disks are not connected with VirtIO, which is faster. To change that later: install the VirtIO drivers in the guest, add a "
                  "small second disk with VirtIO, start it once, and then change the connection of the first disk."));
     }
-    if (vm.program == ForeignVm::Program::HyperV && vm.efi) {
+    if (vm.isTpmUnknown) {
         preview.leftOut.append(i18n("A TPM, if it had one. Have the recovery key at hand when the disk is encrypted with BitLocker."));
     }
     result.cdDrives = std::min(vm.cdDrives, MaxCdDrives);

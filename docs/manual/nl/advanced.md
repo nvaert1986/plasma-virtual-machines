@@ -78,6 +78,15 @@ met `socat`:
 
     socat - VSOCK-CONNECT:5:1234
 
+Een Linux-gast met systemd 256 of later en een SSH-server is zo ook met SSH te bereiken, zonder netwerk: `ssh user@vsock/5`. Ook deze
+computer heeft daar systemd 256 of later voor nodig. Weigert Debian 13 de verbinding, dan zocht het naar vsock voordat het stuurprogramma
+er was. Eenmalig, als root in de gast:
+
+    echo vmw_vsock_virtio_transport >> /etc/initramfs-tools/modules
+    update-initramfs -u
+
+Start de gast daarna opnieuw op.
+
 De kernel van deze computer heeft `CONFIG_VHOST_VSOCK` nodig. **Deze computer controleren** meldt het wanneer die ontbreekt.
 
 ### Gedeeld geheugen

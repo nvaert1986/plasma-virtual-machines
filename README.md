@@ -40,8 +40,8 @@ The application is in English and Dutch.
 
 These were tested less than the rest, and can change:
 
-- **PCI cards of the computer for a guest**, and parts of a network card (SR-IOV). Only tested with cards that QEMU imitates,
-  not with real ones.
+- **PCI cards of the computer for a guest**, and parts of a network card (SR-IOV). One real card was tested, the card
+  reader of a laptop; the rest only with cards that QEMU imitates. Graphics and network cards were not tried.
 - **3D acceleration** for Linux guests. Only basic drawing was tested, on one Intel and one NVIDIA card. It is off by default,
   because it gives a guest a way to the graphics driver of your computer. Use it for guests that you trust.
 
@@ -61,7 +61,7 @@ More limits are with each subject in the [manual](docs/manual/index.md).
 |---|---|
 | Computer | x86-64 with VT-x or AMD-V, switched on in the firmware |
 | System | Linux with systemd |
-| Qt and KDE Frameworks | Qt 6.8 or newer, KDE Frameworks 6.11 or newer |
+| Qt and KDE Frameworks | Qt 6.8 or newer, KDE Frameworks 6.13 or newer |
 | QEMU | 10.0 or newer, with the D-Bus display |
 | Always needed | passt, polkit |
 
@@ -169,7 +169,8 @@ start of such a machine. Only agree when you know where it comes from.
 | Older | MS-DOS 6.22, FreeDOS 1.4 |
 
 The settings for other systems follow general experience with QEMU and were not tried with the system itself. Import was tested with
-invented machines, and not yet with real ones of VMware and Hyper-V.
+invented machines and with settings that Hyper-V on Server 2025 wrote, and not yet with installed systems of VMware and Hyper-V.
+USB was tested with a security key, a network adapter and a memory stick in Debian 13.
 
 | Computer | State |
 |---|---|
@@ -185,9 +186,9 @@ invented machines, and not yet with real ones of VMware and Hyper-V.
 
 ## Reporting a problem
 
-Say which distribution and which versions you have (`plasma-vm version`), what you did, and what happened. Add the output of
-`plasma-vm doctor`, and for a virtual machine that does not start also that of `plasma-vm show-command <vm>`. **Read them first and
-take out what is private**, such as names, folders and serial numbers.
+[Report a problem](https://github.com/nvaert1986/plasma-virtual-machines/issues/new?template=problem.yml) with the form on GitHub. It
+says which commands give the versions and the state of your computer. **Read their output first and take out what is private**, such as
+names, folders and serial numbers.
 
 ## Building and testing
 

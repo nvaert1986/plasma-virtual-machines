@@ -89,6 +89,26 @@ private Q_SLOTS:
         }
     }
 
+    // HW-22: hidden only where the caller says so, and never against the choice of the user.
+    void withoutMbec()
+    {
+        const auto processor = [](const VmConfig &config, bool without) {
+            GenContext context = CommandLineTest::context();
+            context.withoutMbec = without;
+            const QStringList arguments = CommandLine::qemuArguments(config, context);
+            return arguments.at(arguments.indexOf(u"-cpu"_s) + 1);
+        };
+        VmConfig config = *goldenConfig(u"format3-windows11"_s);
+        config.cpu.features.clear();
+        const QString usual = processor(config, false);
+        QVERIFY(!usual.contains(u"mbec"_s));
+        QCOMPARE(processor(config, true), usual + u",vmx-mbec=off"_s);
+        config.cpu.features = {{u"vmx-mbec"_s, true}};
+        QCOMPARE(processor(config, true), usual + u",vmx-mbec=on"_s);
+        config.cpu.features = {{u"vmx"_s, false}};
+        QCOMPARE(processor(config, true), usual + u",vmx-mbec=off,vmx=off"_s);
+    }
+
     // THR-1, THR-2: in a start that keeps nothing, everything of the VM is only read, and the guest sees the
     // same hardware.
     void throwaway_data()

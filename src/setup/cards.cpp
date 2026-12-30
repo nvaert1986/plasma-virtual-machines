@@ -118,6 +118,12 @@ bool isBoard(const Function &function)
     const std::uint32_t exact = function.type >> 8U;
     constexpr std::uint32_t SmBus = 0x0c05;
     constexpr std::uint32_t OtherCommunication = 0x0780;
+    // On the first bus these are in the chipset: the I2C controller of a touchpad, the sensors and the control of the
+    // temperature. On another bus they can be a card in a slot, such as one with serial ports.
+    constexpr std::uint32_t OtherSerialBus = 0x0c80;
+    if (function.address.find(":00:") == 4 && (kind == 0x07 || kind == 0x11 || exact == OtherSerialBus)) {
+        return true;
+    }
     return kind == 0x05 || kind == 0x06 || kind == 0x08 || kind == 0x0b || exact == SmBus || exact == OtherCommunication;
 }
 

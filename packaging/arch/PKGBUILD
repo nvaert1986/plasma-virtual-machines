@@ -3,9 +3,9 @@
 
 pkgbase=plasma-virtual-machines
 pkgname=('plasma-virtual-machines' 'plasma-virtual-machines-dolphin-integrations')
-# A beta sorts below the real release as "1.0.0beta1"; the file is called "1.0.0-beta1".
-pkgver=1.0.0beta1
-_upver=1.0.0-beta1
+# A beta sorts below the real release as "1.0.0beta2"; the file is called "1.0.0-beta2".
+pkgver=1.0.0beta2
+_upver=1.0.0-beta2
 pkgrel=1
 pkgdesc='Virtual machines for one computer, directly on QEMU and KVM'
 arch=('x86_64')
@@ -17,7 +17,7 @@ makedepends=('cmake' 'ninja' 'gettext' 'extra-cmake-modules' 'wayland-protocols'
 	'kstatusnotifieritem' 'kwidgetsaddons' 'kwindowsystem' 'kxmlgui')
 options=('!debug')
 # A source package (makepkg --allsource) has this file in it, so that everybody builds for the Qt that they have.
-# "make dist VERSION=1.0.0-beta1" in a copy of the repository makes it, and packaging/test/arch.sh fills in the sum.
+# "make dist VERSION=1.0.0-beta2" in a copy of the repository makes it, and packaging/test/arch.sh fills in the sum.
 source=("$pkgbase-$_upver.tar.gz")
 sha256sums=('SKIP')
 

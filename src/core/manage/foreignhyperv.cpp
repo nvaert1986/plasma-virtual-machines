@@ -19,6 +19,10 @@ constexpr auto IdeController = "83f8638b-8dca-4152-9eda-2ca8b33039b4"_L1;
 constexpr auto ScsiController = "d422512d-2bf2-4752-809d-7b82b5fcb1b4"_L1;
 /// The keys for Secure Boot that Linux systems need.
 constexpr auto LinuxKeys = "272e7447-90a4-4563-a4b9-8e4ab00526ce"_L1;
+/// The settings of a switch port for VLANs. They are only there when somebody changed them.
+constexpr auto VlanSettings = "feature_952c5004-4465-451c-8cb8-fa9ab382b773"_L1;
+/// Version 12.0, of Windows Server 2025: the oldest one of which a file with a TPM was seen.
+constexpr int KnownTpmVersion = 0x0c00;
 
 Status readDrives(const HyperVTree &tree, const QString &node, const QString &controller, ForeignVm &vm)
 {
@@ -65,7 +69,32 @@ void readNic(const HyperVTree &tree, const QString &node, ForeignVm &vm)
     }
     const bool connected = !nic.network.isEmpty() || tree.isTrue(node + u"/IsConnected"_s);
     nic.link = connected ? ForeignVm::Link::Bridged : ForeignVm::Link::None;
+    nic.hasVlan = tree.children(node + u"/Connection"_s).contains(VlanSettings);
     vm.nics.append(nic);
+}
+
+/// The older network cards of generation 1 are together in one device, with names of their own. It always has four of
+/// them, of which only the attached ones exist for the guest.
+void readOldNics(const HyperVTree &tree, const QString &node, ForeignVm &vm)
+{
+    const QStringList cards = tree.children(node);
+    for (const QString &card : cards) {
+        const QString place = node + u'/' + card;
+        if (!card.startsWith("ethernet_card"_L1) || !tree.isTrue(place + u"/is_attached"_s)) {
+            continue;
+        }
+        ForeignVm::Nic nic;
+        nic.type = u"Hyper-V"_s;
+        nic.mac = tree.value(place + u"/mac_address"_s).remove(u'-').remove(u':');
+        nic.network = tree.value(place + u"/connection/altswitchname"_s);
+        if (nic.network.isEmpty()) {
+            nic.network = tree.value(place + u"/virtual_switch_name"_s);
+        }
+        const bool connected = !nic.network.isEmpty() || tree.isTrue(place + u"/isconnected"_s);
+        nic.link = connected ? ForeignVm::Link::Bridged : ForeignVm::Link::None;
+        nic.hasVlan = tree.children(place + u"/connection"_s).contains(VlanSettings);
+        vm.nics.append(nic);
+    }
 }
 
 } // namespace
@@ -85,6 +114,8 @@ Result<ForeignVm> ForeignVm::fromHyperV(const HyperVTree &tree)
     vm.efi = tree.value(u"properties/subtype"_s) == "1"_L1;
     vm.ich9 = vm.efi;
     vm.localTime = true;
+    vm.tpm = vm.efi && tree.isTrue(u"security/settings/tpm_enabled"_s);
+    vm.isTpmUnknown = vm.efi && !vm.tpm && tree.value(u"properties/version"_s).toInt() < KnownTpmVersion;
     // It does not say what is installed. This is what it mostly is; the keys of Secure Boot can tell otherwise.
     vm.osType = u"windows"_s;
     vm.isSystemGuessed = true;
@@ -99,6 +130,8 @@ Result<ForeignVm> ForeignVm::fromHyperV(const HyperVTree &tree)
             }
         } else if (!tree.value(node + u"/MacAddress"_s).isEmpty()) {
             readNic(tree, node, vm);
+        } else {
+            readOldNics(tree, node, vm);
         }
         if (vm.efi && tree.isTrue(node + u"/secure_boot_enabled"_s)) {
             vm.secureBoot = true;

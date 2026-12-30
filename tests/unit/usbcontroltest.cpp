@@ -1,10 +1,10 @@
 // SPDX-FileCopyrightText: 2026 The plasma-virtual-machines authors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+#include "lifecycle/usbcontrol.h"
 #include "config/vmstore.h"
 #include "inventedhost.h"
 #include "lifecycle/runningconfig.h"
-#include "lifecycle/usbcontrol.h"
 #include "qemu/commandline.h"
 #include "registry/localaccess.h"
 #include "testsupport.h"
@@ -76,6 +76,13 @@ public:
         m_devices = devices;
     }
 
+    /// The file that the last device came with, and the files that QEMU was not told to forget.
+    std::pair<QString, qsizetype> files()
+    {
+        const QMutexLocker lock(&m_mutex);
+        return {m_lastFile, m_sets.size()};
+    }
+
     bool works = false;
 
 private:
@@ -118,8 +125,14 @@ private:
                 list.append(QJsonObject{{u"name"_s, device}, {u"type"_s, u"child<usb-host>"_s}});
             }
             result = list;
+        } else if (name == "add-fd"_L1) {
+            result = QJsonObject{{u"fdset-id"_s, ++m_lastSet}, {u"fd"_s, 9}};
+            m_sets.append(m_lastSet);
+        } else if (name == "remove-fd"_L1) {
+            m_sets.removeAll(command.value("arguments"_L1).toObject().value("fdset-id"_L1).toInt());
         } else if (name == "device_add"_L1) {
             m_devices.append(id);
+            m_lastFile = command.value("arguments"_L1).toObject().value("hostdevice"_L1).toString();
         } else if (name == "device_del"_L1) {
             m_devices.removeAll(id);
         }
@@ -134,6 +147,9 @@ private:
 
     QMutex m_mutex;
     QStringList m_devices;
+    QList<int> m_sets;
+    int m_lastSet = 0;
+    QString m_lastFile;
     int m_listener;
     std::atomic<bool> m_stop = false;
     std::thread m_thread;
@@ -219,6 +235,8 @@ private Q_SLOTS:
         const Status attached = UsbControl::attach(m_config, plug(u"1-4"_s, 5));
         QVERIFY2(attached.has_value(), qPrintable(attached ? QString() : attached.error().fullText()));
         QCOMPARE(m_qemu->devices(), QStringList{u"usbhost0"_s});
+        // USB-11: as an open file, which nobody keeps longer than the device.
+        QCOMPARE(m_qemu->files(), (std::pair<QString, qsizetype>{u"/dev/fdset/1"_s, 0}));
         QCOMPARE(state().devices.size(), 1);
         m_host->removeUsb(u"1-4"_s);
         const UsbDevices::Device again = plug(u"1-4"_s, 6);

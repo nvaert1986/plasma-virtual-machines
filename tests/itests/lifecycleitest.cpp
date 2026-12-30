@@ -79,6 +79,66 @@ private Q_SLOTS:
         env.destroyAll();
     }
 
+    // SLP-1, SLP-2, SLP-5: with a login manager of the test, so nothing sleeps.
+    // First of all: a VM that still runs keeps the service known to systemd, with the bus that it was made with.
+    void pausesAtSleep()
+    {
+        TestSupport::InventedLogind logind;
+        QVERIFY(logind.works);
+        const QHash<QString, QString> with{{u"PLASMA_VM_LOGIND_BUS"_s, logind.address}};
+        for (const QString &name : {u"sleeper"_s, u"awake"_s, u"still"_s}) {
+            QVERIFY2(env.createVm(name).has_value(), qPrintable(name));
+        }
+        QCOMPARE(env.tool({u"set"_s, u"awake"_s, u"pause-at-sleep"_s, u"off"_s}).exitCode, 0);
+        for (const QString &name : {u"sleeper"_s, u"awake"_s, u"still"_s}) {
+            const Outcome started = env.tool({u"start"_s, name}, 240000, with);
+            QVERIFY2(started.exitCode == 0, qPrintable(started.err));
+        }
+        QCOMPARE(env.tool({u"pause"_s, u"still"_s}).exitCode, 0);
+        // One service for all of them, which holds the lock.
+        const QString service = env.unitName(u"sleeper"_s).section(env.uuid(u"sleeper"_s), 0, 0) + u"sleep.service"_s;
+        const auto isActive = [&service] {
+            const Result<ProcessOutput> state = runProcess(u"systemctl"_s, {u"--user"_s, u"is-active"_s, service});
+            return state && state->standardOutput.trimmed() == "active";
+        };
+        QVERIFY2(isActive(), qPrintable(service));
+        QTRY_VERIFY_WITH_TIMEOUT(logind.manager.isHeld(), 10000);
+        QCOMPARE(logind.manager.allCalls().size(), 1);
+        QVERIFY(logind.manager.allCalls().constFirst().startsWith(u"sleep|"_s) && logind.manager.allCalls().constFirst().endsWith(u"|delay"_s));
+
+        QElapsedTimer time;
+        time.start();
+        logind.prepareForSleep(true);
+        QTRY_VERIFY_WITH_TIMEOUT(!logind.manager.isHeld(), 10000);
+        qInfo("ready to sleep after %lld ms", time.elapsed());
+        QVERIFY(time.elapsed() < 5000);
+        QCOMPARE(env.state(u"sleeper"_s), u"paused"_s);
+        QCOMPARE(env.state(u"awake"_s), u"running"_s);
+        QCOMPARE(env.state(u"still"_s), u"paused"_s);
+
+        logind.prepareForSleep(false);
+        QTRY_COMPARE_WITH_TIMEOUT(env.state(u"sleeper"_s), u"running"_s, 10000);
+        QTRY_VERIFY_WITH_TIMEOUT(logind.manager.isHeld(), 10000);
+        QCOMPARE(env.state(u"awake"_s), u"running"_s);
+        QCOMPARE(env.state(u"still"_s), u"paused"_s);
+
+        // The switch for all of them.
+        QCOMPARE(env.tool({u"sleep-pause"_s, u"off"_s}).exitCode, 0);
+        logind.prepareForSleep(true);
+        QTRY_VERIFY_WITH_TIMEOUT(!logind.manager.isHeld(), 10000);
+        QCOMPARE(env.state(u"sleeper"_s), u"running"_s);
+        logind.prepareForSleep(false);
+        QTRY_VERIFY_WITH_TIMEOUT(logind.manager.isHeld(), 10000);
+        QCOMPARE(env.tool({u"sleep-pause"_s, u"on"_s}).exitCode, 0);
+
+        // It goes away with the last VM.
+        for (const QString &name : {u"sleeper"_s, u"awake"_s, u"still"_s}) {
+            QVERIFY(isActive());
+            QCOMPARE(env.tool({u"stop"_s, name, u"--force"_s}).exitCode, 0);
+        }
+        QTRY_VERIFY_WITH_TIMEOUT(!isActive(), 15000);
+    }
+
     // Scenario 1 (LIFE-1, LIFE-2, SER-1, SER-3), 19 (GEN-6), LIFE-15.
     void startReachesLogin()
     {
@@ -291,65 +351,6 @@ private Q_SLOTS:
         QCOMPARE(env.state(names.at(2)), u"running"_s);
         QCOMPARE(env.state(names.at(1)), u"stopped"_s);
         QCOMPARE(env.tool({u"stop"_s, names.at(2), u"--force"_s}).exitCode, 0);
-    }
-
-    // SLP-1, SLP-2, SLP-5: with a login manager of the test, so nothing sleeps.
-    void pausesAtSleep()
-    {
-        TestSupport::InventedLogind logind;
-        QVERIFY(logind.works);
-        const QHash<QString, QString> with{{u"PLASMA_VM_LOGIND_BUS"_s, logind.address}};
-        for (const QString &name : {u"sleeper"_s, u"awake"_s, u"still"_s}) {
-            QVERIFY2(env.createVm(name).has_value(), qPrintable(name));
-        }
-        QCOMPARE(env.tool({u"set"_s, u"awake"_s, u"pause-at-sleep"_s, u"off"_s}).exitCode, 0);
-        for (const QString &name : {u"sleeper"_s, u"awake"_s, u"still"_s}) {
-            const Outcome started = env.tool({u"start"_s, name}, 240000, with);
-            QVERIFY2(started.exitCode == 0, qPrintable(started.err));
-        }
-        QCOMPARE(env.tool({u"pause"_s, u"still"_s}).exitCode, 0);
-        // One service for all of them, which holds the lock.
-        const QString service = env.unitName(u"sleeper"_s).section(env.uuid(u"sleeper"_s), 0, 0) + u"sleep.service"_s;
-        const auto isActive = [&service] {
-            const Result<ProcessOutput> state = runProcess(u"systemctl"_s, {u"--user"_s, u"is-active"_s, service});
-            return state && state->standardOutput.trimmed() == "active";
-        };
-        QVERIFY2(isActive(), qPrintable(service));
-        QTRY_VERIFY_WITH_TIMEOUT(logind.manager.isHeld(), 10000);
-        QCOMPARE(logind.manager.allCalls().size(), 1);
-        QVERIFY(logind.manager.allCalls().constFirst().startsWith(u"sleep|"_s) && logind.manager.allCalls().constFirst().endsWith(u"|delay"_s));
-
-        QElapsedTimer time;
-        time.start();
-        logind.prepareForSleep(true);
-        QTRY_VERIFY_WITH_TIMEOUT(!logind.manager.isHeld(), 10000);
-        qInfo("ready to sleep after %lld ms", time.elapsed());
-        QVERIFY(time.elapsed() < 5000);
-        QCOMPARE(env.state(u"sleeper"_s), u"paused"_s);
-        QCOMPARE(env.state(u"awake"_s), u"running"_s);
-        QCOMPARE(env.state(u"still"_s), u"paused"_s);
-
-        logind.prepareForSleep(false);
-        QTRY_COMPARE_WITH_TIMEOUT(env.state(u"sleeper"_s), u"running"_s, 10000);
-        QTRY_VERIFY_WITH_TIMEOUT(logind.manager.isHeld(), 10000);
-        QCOMPARE(env.state(u"awake"_s), u"running"_s);
-        QCOMPARE(env.state(u"still"_s), u"paused"_s);
-
-        // The switch for all of them.
-        QCOMPARE(env.tool({u"sleep-pause"_s, u"off"_s}).exitCode, 0);
-        logind.prepareForSleep(true);
-        QTRY_VERIFY_WITH_TIMEOUT(!logind.manager.isHeld(), 10000);
-        QCOMPARE(env.state(u"sleeper"_s), u"running"_s);
-        logind.prepareForSleep(false);
-        QTRY_VERIFY_WITH_TIMEOUT(logind.manager.isHeld(), 10000);
-        QCOMPARE(env.tool({u"sleep-pause"_s, u"on"_s}).exitCode, 0);
-
-        // It goes away with the last VM.
-        for (const QString &name : {u"sleeper"_s, u"awake"_s, u"still"_s}) {
-            QVERIFY(isActive());
-            QCOMPARE(env.tool({u"stop"_s, name, u"--force"_s}).exitCode, 0);
-        }
-        QTRY_VERIFY_WITH_TIMEOUT(!isActive(), 15000);
     }
 
     // Scenario 3 (LIFE-7).

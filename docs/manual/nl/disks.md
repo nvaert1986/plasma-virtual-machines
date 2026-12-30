@@ -119,7 +119,13 @@ laat Microsoft Windows het stuurprogramma installeren, en wijzig dan de eerste.
 
 Kies **Een bestaande schijfimage kopiëren** in de assistent, of **Toevoegen > Kopie van een schijfimage…** in de instellingen.
 VDI-, VMDK-, VHD-, VHDX-, qcow2- en raw-bestanden werken. Het origineel wordt niet gewijzigd. Gebruik dezelfde firmware (BIOS
-of UEFI) als voorheen, en SATA of IDE voor de eerste start.
+of UEFI) als voorheen.
+
+De assistent vraagt bij **Aansluiting tot nu toe** hoe de schijf in het andere programma was aangesloten. Kies dezelfde aansluiting, want
+het systeem erop heeft vaak geen stuurprogramma voor een andere. In virt-manager is "VirtIO" hetzelfde als VirtIO Block. Weet u het niet,
+laat dan **Weet ik niet** staan: Microsoft Windows krijgt dan SATA of IDE. Op de opdrachtregel is het `--disk-bus`:
+
+    plasma-vm create old-pc --os win10 --import old-pc.vmdk --disk-bus sata
 
 ## Hele fysieke schijven
 

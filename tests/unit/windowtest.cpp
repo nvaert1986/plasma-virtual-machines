@@ -815,6 +815,74 @@ private Q_SLOTS:
         }
     }
 
+    // WIZ-13.
+    void connectionBefore()
+    {
+        TestSupport::writeFirmware(QDir::homePath() + u"/fw"_s);
+        qputenv("PLASMA_VM_FIRMWARE_DIRS", (QDir::homePath() + u"/fw/system"_s).toUtf8());
+        const auto restore = qScopeGuard([] {
+            qunsetenv("PLASMA_VM_FIRMWARE_DIRS");
+        });
+        const QTemporaryDir files;
+        const QString image = files.filePath(u"old.qcow2"_s);
+        QVERIFY(QemuImg::createQcow2(QStandardPaths::findExecutable(u"qemu-img"_s), image, 64 * MiB).has_value());
+        const QString drivers = files.filePath(u"virtio-win.iso"_s);
+        TestSupport::writeTestFile(drivers, "not really");
+        NewVmWizard wizard;
+        wizard.show();
+        visitPages(wizard);
+        auto *before = wizard.findChild<QComboBox *>(u"connectionbefore"_s);
+        QVERIFY(!before->isVisible());
+        wizard.findChild<QRadioButton *>(u"import"_s)->click();
+        QVERIFY(before->isVisible());
+        wizard.findChild<KUrlRequester *>(u"file"_s)->setText(image);
+        QTRY_VERIFY_WITH_TIMEOUT(wizard.isValid(wizard.currentPage()), 60000);
+        picture(wizard, u"wizard-connection-before"_s);
+        auto *system = wizard.findChild<OsSelector *>(u"system"_s);
+        QTRY_VERIFY_WITH_TIMEOUT(system->isEnabled(), 60000);
+        system->setCurrentId(u"win11"_s);
+        const auto hardware = [&wizard] {
+            return wizard.request().options.hardware;
+        };
+        const auto choose = [&wizard](const QString &name, DiskBus bus) {
+            auto *list = wizard.findChild<QComboBox *>(name);
+            const int index = list->findData(static_cast<int>(bus));
+            QVERIFY(index >= 0);
+            list->setCurrentIndex(index);
+        };
+        const auto *message = wizard.findChild<KMessageWidget *>(u"devicesmessage"_s);
+
+        // A CD with drivers does not put them in a system that is there already.
+        wizard.findChild<KUrlRequester *>(u"driversfile"_s)->setText(drivers);
+        QCOMPARE(wizard.request().driversIso.value_or(QString()), drivers);
+        QVERIFY(hardware().disk == DiskBus::Sata);
+        choose(u"diskbus"_s, DiskBus::VirtioBlk);
+        QTRY_VERIFY(message->text().contains(u"has the driver already"_s));
+        QVERIFY(!message->text().contains(u"installer"_s));
+
+        choose(u"connectionbefore"_s, DiskBus::Sata);
+        QVERIFY(hardware().disk == DiskBus::Sata);
+        choose(u"connectionbefore"_s, DiskBus::VirtioBlk);
+        QVERIFY(hardware().disk == DiskBus::VirtioBlk && hardware().chipset == Chipset::Q35 && hardware().tpm);
+        QVERIFY(wizard.findChild<QComboBox *>(u"diskbus"_s)->currentText().contains(u"recommended"_s));
+        QTRY_VERIFY(message->isHidden());
+        choose(u"diskbus"_s, DiskBus::Nvme);
+        QTRY_VERIFY(!message->isHidden() && message->text().contains(u"VirtIO Block before"_s));
+
+        // The machine type follows, unless the user chose one.
+        system->setCurrentId(u"win10"_s);
+        choose(u"connectionbefore"_s, DiskBus::Ide);
+        QVERIFY(hardware().disk == DiskBus::Ide && hardware().chipset == Chipset::I440fx);
+        choose(u"connectionbefore"_s, DiskBus::Nvme);
+        QVERIFY(hardware().disk == DiskBus::Nvme && hardware().chipset == Chipset::Q35);
+
+        // An empty disk has no past.
+        wizard.findChild<QRadioButton *>(u"empty"_s)->click();
+        QVERIFY(!before->isVisible());
+        QCOMPARE(hardware(), Profiles::hardware(u"win10"_s, true));
+        wizard.reject();
+    }
+
     // APL-1, APL-2.
     void appliance()
     {

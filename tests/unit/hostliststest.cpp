@@ -13,6 +13,8 @@
 #include <QTemporaryDir>
 #include <QTest>
 
+#include <unistd.h>
+
 using namespace PlasmaVm;
 using namespace PlasmaVm::TestSupport;
 using namespace Qt::StringLiterals;
@@ -90,6 +92,27 @@ private Q_SLOTS:
         QVERIFY(UsbDevices::speedProblem(keyboard, UsbController::Uhci).isEmpty());
         QVERIFY(!UsbDevices::speedProblem(devices.at(1), UsbController::Uhci).isEmpty());
         QVERIFY(UsbDevices::speedProblem(devices.at(1), UsbController::Xhci).isEmpty());
+    }
+
+    // USB-11: what a driver of the kernel has is left to QEMU, and what a program has is taken from it.
+    void usbHeldByPrograms()
+    {
+        const InventedHost host(m_dir.path());
+        host.addUsb(u"1-2"_s,
+                    {{u"product"_s, "Key"}, {u"1.0/bInterfaceNumber"_s, "00"}, {u"1.1/bInterfaceNumber"_s, "01"}, {u"1.2/bInterfaceNumber"_s, "0a"}, {u"1.3/other"_s, "x"}});
+        const UsbDevices::Device key = *UsbDevices::find(UsbDevices::read(source()), u"1-2"_s);
+        const auto drive = [this, &key](const QString &interface, const QString &driver) {
+            QVERIFY(QFile::link(u"/nonexistent/drivers/"_s + driver, m_dir.path() + key.path + u"/1-2:1."_s + interface + u"/driver"_s));
+        };
+        drive(u"0"_s, u"usbhid"_s);
+        drive(u"2"_s, u"usbfs"_s);
+        QCOMPARE(UsbDevices::interfacesOfPrograms(key, source()), (QList<int>{1, 10}));
+        QVERIFY(!UsbDevices::openForGuest(key, source()).has_value());
+        // An ordinary file knows nothing of USB, which is no reason to give up.
+        host.write(u"dev/bus/usb/001/005"_s, {});
+        const Result<int> file = UsbDevices::openForGuest(key, source());
+        QVERIFY(file.has_value());
+        ::close(*file);
     }
 
     // USB-2.

@@ -1,7 +1,7 @@
 # Kaarten en 3D
 
-Alles op deze pagina is **experimenteel**. Kaarten zijn alleen getest met nagebootste kaarten, niet met echte, en 3D alleen met eenvoudig
-tekenwerk. Laat het weten als iets wel of niet werkt.
+Alles op deze pagina is **experimenteel**. Er is één echte kaart getest: de kaartlezer van een laptop, met een Linux-gast. Grafische
+kaarten en delen van een kaart zijn alleen nagebootst getest, en 3D alleen met eenvoudig tekenwerk. Laat het weten als iets wel of niet werkt.
 
 ## Een PCI-kaart voor een virtuele machine
 
@@ -10,7 +10,8 @@ schijf. De gast gebruikt de kaart met zijn eigen stuurprogramma, op volle snelhe
 
 1. Open de instellingen van de virtuele machine en kies de pagina **Kaarten**.
 2. Kies **Toevoegen**. Bij een kaart die niet kan, staat de reden in de tip: de schijf van dit systeem zit erop, het huidige scherm zit
-   erop, of ze is niet van een andere kaart te scheiden.
+   erop, ze is niet van een andere kaart te scheiden, of ze is ingebouwd in het moederbord samen met onderdelen die deze computer
+   nodig heeft. Bij het netwerk en het geluid van een laptop is dat vaak zo. Onderdelen van de chipset staan niet in de lijst.
 3. Start de virtuele machine. Een beheerder geeft bij elke start het wachtwoord, omdat de kaart van deze computer wordt afgenomen.
 
 Als de virtuele machine stopt, komt de kaart vanzelf terug, ook na een crash.

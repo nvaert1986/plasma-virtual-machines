@@ -13,6 +13,8 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 
+#include <algorithm>
+
 using namespace Qt::StringLiterals;
 
 namespace PlasmaVm::CommandLine
@@ -133,7 +135,7 @@ QString machineArgument(const VmConfig &config)
     return machine.text();
 }
 
-QString cpuArgument(const CpuConfig &cpu)
+QString cpuArgument(const CpuConfig &cpu, bool withoutMbec)
 {
     QemuOptions options(toString(cpu.model));
     if (cpu.hyperv) {
@@ -155,6 +157,9 @@ QString cpuArgument(const CpuConfig &cpu)
             // With "auto" the kernel answers. "on" would be a promise that nobody checks.
             options.add(QLatin1StringView(name.toLatin1()), name == "hv-no-nonarch-coresharing"_L1 ? u"auto"_s : u"on"_s);
         }
+    }
+    if (withoutMbec && !std::ranges::contains(cpu.features, Mbec, &CpuFeature::name)) {
+        options.addOnOff(Mbec, false);
     }
     for (const CpuFeature &feature : cpu.features) {
         options.addOnOff(QLatin1StringView(feature.name.toLatin1()), feature.enabled);
@@ -1001,7 +1006,7 @@ QStringList qemuArguments(const VmConfig &config, const GenContext &context)
 
     // Machine, processor and memory.
     arguments << u"-machine"_s << machineArgument(config);
-    arguments << u"-cpu"_s << cpuArgument(config.cpu);
+    arguments << u"-cpu"_s << cpuArgument(config.cpu, context.withoutMbec);
     QemuOptions processors(QString::number(config.cpu.atStart()));
     if (config.cpu.inUse != 0) {
         processors.add("maxcpus"_L1, config.cpu.total());

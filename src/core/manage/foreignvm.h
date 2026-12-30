@@ -51,6 +51,8 @@ struct ForeignVm {
         Link link = Link::None;
         /// Name of the interface or the network.
         QString network;
+        /// The port of its switch has a VLAN. Which one cannot be told.
+        bool hasVlan = false;
         QList<PortForward> forwards;
 
         friend bool operator==(const Nic &, const Nic &) = default;
@@ -69,6 +71,8 @@ struct ForeignVm {
     bool efi = false;
     bool secureBoot = false;
     bool tpm = false;
+    /// The file is of a version of which it is not known where it mentions a TPM.
+    bool isTpmUnknown = false;
     bool ich9 = false;
     bool localTime = false;
     int screens = 1;

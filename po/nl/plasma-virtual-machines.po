@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plasma-virtual-machines\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 03:28+0100\n"
+"POT-Creation-Date: 2026-12-30 13:14+0100\n"
 "PO-Revision-Date: 2026-12-29 00:00+0100\n"
 "Last-Translator: The plasma-virtual-machines authors\n"
 "Language-Team: Dutch\n"
@@ -3602,6 +3602,23 @@ msgstr "Bron"
 msgctxt "@title"
 msgid "What should the virtual machine start from?"
 msgstr "Waarmee moet de virtuele machine beginnen?"
+
+#: src/app/newvmwizard.cpp
+#, kde-format
+msgctxt "@item:inlistbox the connection that a disk had"
+msgid "I do not know"
+msgstr "Weet ik niet"
+
+#: src/app/newvmwizard.cpp
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Connection until now:"
+msgstr "Aansluiting tot nu toe:"
+
+#: src/app/newvmwizard.cpp
+#, kde-format
+msgid "How the disk was connected in the other program, where it is also called bus or controller. A system often does not start from another connection. In virt-manager, \"VirtIO\" is VirtIO Block. For a cloud image, or a virtual machine of generation 2 of Hyper-V, leave it at \"I do not know\"."
+msgstr "Hoe de schijf in het andere programma was aangesloten; daar heet het ook wel bus of controller. Vaak start een systeem niet vanaf een andere aansluiting. In virt-manager is \"VirtIO\" hetzelfde als VirtIO Block. Laat bij een cloud-image, of bij een virtuele machine van generatie 2 van Hyper-V, \"Weet ik niet\" staan."
 
 #: src/app/newvmwizard.cpp src/app/settingsdialog.cpp
 #, kde-format
@@ -12602,8 +12619,8 @@ msgstr "Waar %1 zat, zit nu een andere kaart. Verwijder de kaart uit de virtuele
 
 #: src/core/host/hostcards.cpp
 #, kde-format
-msgid "%1 is a part of the board of this computer."
-msgstr "%1 is een onderdeel van het moederbord van deze computer."
+msgid "%1 is built into the board of this computer, together with parts that it cannot do without."
+msgstr "%1 is ingebouwd in het moederbord van deze computer, samen met onderdelen die de computer niet kan missen."
 
 #: src/core/host/hostcards.cpp
 #, kde-format
@@ -13951,6 +13968,11 @@ msgstr "Dit is een netwerkkaart. Deze computer verliest de verbindingen erover z
 #, kde-format
 msgid "This is a Bluetooth adapter. This computer loses everything that is connected over Bluetooth as long as the virtual machine has it."
 msgstr "Dit is een Bluetooth-adapter. Deze computer verliest alles wat via Bluetooth is verbonden zolang de virtuele machine de adapter heeft."
+
+#: src/core/host/usbdevices.cpp
+#, kde-format
+msgid "Cannot open %1 (%2): %3"
+msgstr "Kan %1 (%2) niet openen: %3"
 
 #: src/core/host/usbdevices.cpp
 #, kde-format
@@ -15562,6 +15584,11 @@ msgstr "%1: een kaart van het type %2 in plaats van %3"
 
 #: src/core/manage/vmimport.cpp
 #, kde-format
+msgid "%1: the VLAN of its switch port"
+msgstr "%1: het VLAN van de switchpoort"
+
+#: src/core/manage/vmimport.cpp
+#, kde-format
 msgid "%1: NAT"
 msgstr "%1: NAT"
 
@@ -16103,6 +16130,16 @@ msgstr "Het installatieprogramma van Microsoft Windows toont eerst geen schijf. 
 #, kde-format
 msgid "The network works after virtio-win-guest-tools.exe on the CD with drivers was run in Microsoft Windows."
 msgstr "Het netwerk werkt nadat virtio-win-guest-tools.exe op de cd met stuurprogramma's in Microsoft Windows is uitgevoerd."
+
+#: src/core/profile/profile.cpp
+#, kde-format
+msgid "The disk had the connection %1 before. The system on it may not start with %2, because it can miss the driver."
+msgstr "De schijf had eerst de aansluiting %1. Het systeem erop start misschien niet met %2, omdat het stuurprogramma kan ontbreken."
+
+#: src/core/profile/profile.cpp
+#, kde-format
+msgid "The system on the disk only starts with %1 when it has the driver already, so when the disk had this connection before."
+msgstr "Het systeem op de schijf start alleen met %1 als het daar al een stuurprogramma voor heeft, dus als de schijf deze aansluiting eerder ook had."
 
 #: src/core/qemu/plugcommands.cpp
 #, kde-format

@@ -47,7 +47,7 @@ hardware() {
     in_home "$1" show-command "$2" > "$3.full" 2> "$3.err" || { cat "$3.err"; return 1; }
     awk '/^# QEMU/ { on = 1; next } /^# / { on = 0 } on && NR > 1' "$3.full" | sed 's/^  *//' |
         awk '/^-(machine|cpu|smp|m|rtc|boot|global|device|numa|smbios|uuid|vga|usbdevice)$/ { option = $0; getline; print option, $0 }' |
-        sort > "$3"
+        sed 's/,vmx-mbec=off//' | sort > "$3" # Since 1.0.0-beta2, on purpose (HW-22).
     [ -s "$3" ] || { echo "no hardware found in $3.full"; return 1; }
 }
 

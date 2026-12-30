@@ -75,6 +75,15 @@ has a number, from 3 on, under which this computer finds it. For the guest this 
 
     socat - VSOCK-CONNECT:5:1234
 
+A Linux guest with systemd 256 or later and an SSH server also takes SSH this way, without a network: `ssh user@vsock/5`. This computer
+needs systemd 256 or later for it too. When Debian 13 refuses the connection, it looked for vsock before its driver was there. As root in
+the guest, once:
+
+    echo vmw_vsock_virtio_transport >> /etc/initramfs-tools/modules
+    update-initramfs -u
+
+Then restart the guest.
+
 The kernel of this computer needs `CONFIG_VHOST_VSOCK`. **Check This Computer** says so when it is missing.
 
 ### Shared memory

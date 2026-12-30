@@ -8,6 +8,7 @@ Start with **Help > Check This Computer…**, or `plasma-vm doctor`. It says wha
 | No access to /dev/kvm | Your user has to be in the group `kvm`. Log in again after that |
 | The guest hangs while VirtualBox runs | VirtualBox and KVM can disturb each other. Run one of them at a time |
 | The screen stays black after the start | Wait a minute, then look at the tab Serial Console. After another display adapter was chosen, the guest may not have its driver |
+| Microsoft Windows shows a blue recovery screen at every start, such as with 0xc0000225 or 0xc0000001, with kernel 7.2 or later | When the disk is on the right connection, this comes from its own virtualization (memory integrity, Credential Guard, Hyper-V). The application prevents it with QEMU 11 or later. With an older QEMU, switch off *Nested virtualization* on the page **Advanced**. WSL 2, Hyper-V and memory integrity then do not work in the guest |
 | "No bootable device" | Check the page Boot Order, and whether the firmware is the one with which the system was installed: BIOS or UEFI |
 | The Microsoft Windows installer finds no disk | Load the driver, see [Microsoft Windows](windows.md) |
 | Linux stops with "Gave up waiting for root file system device" | After a change of the disk connection or the IOMMU, its initramfs lacks the driver. Change it back, see [Disks](disks.md) and [Special options](advanced.md) |

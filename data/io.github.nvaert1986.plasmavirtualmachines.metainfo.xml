@@ -44,6 +44,7 @@ SPDX-License-Identifier: CC0-1.0
     <binary>plasma-vm</binary>
   </provides>
   <releases>
+    <release version="1.0.0~beta2" type="development" date="2026-12-30"/>
     <release version="1.0.0~beta1" type="development" date="2026-12-29"/>
     <release version="0.14.0" date="2026-12-29"/>
     <release version="0.13.0" date="2026-12-29"/>

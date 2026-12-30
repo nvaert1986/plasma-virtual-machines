@@ -1,6 +1,7 @@
 # Cards and 3D
 
-Everything on this page is **experimental**. Cards were only tested with imitations, not with real ones, and 3D only with simple drawing.
+Everything on this page is **experimental**. One real card was tested, the card reader of a laptop with a Linux guest. Graphics
+cards and parts of a card were only tested with imitations, and 3D only with simple drawing.
 Please report what works and what does not.
 
 ## A PCI card for a virtual machine
@@ -10,7 +11,8 @@ it with its own driver, at full speed. This computer cannot use the card in the 
 
 1. Open the settings of the virtual machine, and choose the page **Cards**.
 2. Choose **Add**. A card that cannot go has the reason in its tip: it holds the disk of this system, it shows the present screen, or
-   it cannot be kept apart from another card.
+   it cannot be kept apart from another card, or it is built into the board together with parts that this computer needs. The network
+   and the sound of a laptop are often built in like that. Parts of the chipset are not in the list.
 3. Start the virtual machine. An administrator gives the password at each start, because the card is taken from this computer.
 
 When the virtual machine stops, the card comes back by itself, also after a crash.

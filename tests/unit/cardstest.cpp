@@ -59,8 +59,11 @@ private Q_SLOTS:
         invented.add(u"0000:00:00.0"_s, "3333", "0001", "060000", 0);
         invented.add(u"0000:00:1f.0"_s, "3333", "0002", "060100", 1);
         invented.add(u"0000:00:1f.3"_s, "3333", "0003", "040300", 1);
-        // Nothing of the board is in the list.
-        QVERIFY(HostCards::read(invented.source()).isEmpty());
+        // Sound beside a part of the board is in the list, with the reason why it stays.
+        const HostCards::Card sound = only(HostCards::read(invented.source()));
+        QCOMPARE(sound.address, u"0000:00:1f.3"_s);
+        QCOMPARE(sound.functions, QList<int>{3});
+        QCOMPARE(sound.problem, HostCards::problemText(u"board"_s, HostCards::title(sound), {}));
         QCOMPARE(computer.judge("0000:00:1f.3").obstacle, Cards::Obstacle::Board);
         QCOMPARE(computer.judge("0000:09:00.0").obstacle, Cards::Obstacle::NotThere);
 
@@ -70,7 +73,39 @@ private Q_SLOTS:
         QCOMPARE(computer.judge("0000:01:00.0").obstacle, Cards::Obstacle::None);
         invented.add(u"0000:03:00.0"_s, "2222", "0003", "010601", 10, u"ahci"_s);
         QCOMPARE(computer.judge("0000:01:00.0"), (Cards::Judgement{.obstacle = Cards::Obstacle::SharedGroup, .detail = "0000:03:00.0"}));
-        QVERIFY(HostCards::read(invented.source()).constFirst().problem.contains(u"03:00.0"_s));
+        const QList<HostCards::Card> cards = HostCards::read(invented.source());
+        QVERIFY(HostCards::find(cards, u"01:00.0"_s)->problem.contains(u"03:00.0"_s));
+    }
+
+    // A laptop: the touchpad is behind an I2C controller, and the wireless network shares its place with memory of the chipset.
+    void chipset()
+    {
+        const InventedCards invented;
+        const Cards::Computer computer = invented.computer();
+        invented.add(u"0000:00:04.0"_s, "3333", "0001", "118000", 1);
+        invented.add(u"0000:00:12.0"_s, "3333", "0002", "070000", 2);
+        invented.add(u"0000:00:14.0"_s, "3333", "0003", "0c0330", 3, u"xhci_hcd"_s);
+        invented.add(u"0000:00:14.2"_s, "3333", "0004", "050000", 3);
+        invented.add(u"0000:00:14.3"_s, "3333", "0005", "028000", 4, u"iwlwifi"_s);
+        invented.add(u"0000:00:15.0"_s, "3333", "0006", "0c8000", 5);
+        invented.add(u"0000:00:15.1"_s, "3333", "0007", "0c8000", 5);
+        // Serial ports in a slot are a card like any other.
+        invented.add(u"0000:07:00.0"_s, "3333", "0008", "070002", 6, u"serial"_s);
+        const QList<HostCards::Card> cards = HostCards::read(invented.source());
+        QStringList addresses;
+        for (const HostCards::Card &card : cards) {
+            addresses.append(HostCards::shortAddress(card.address));
+        }
+        QCOMPARE(addresses, (QStringList{u"00:14.0"_s, u"00:14.3"_s, u"07:00.0"_s}));
+        const Result<HostCards::Card> wireless = HostCards::find(cards, u"00:14.3"_s);
+        QCOMPARE(wireless->drivers, QStringList{u"iwlwifi"_s});
+        QVERIFY(!wireless->problem.isEmpty() && !cards.at(0).problem.isEmpty() && cards.at(2).problem.isEmpty());
+        QVERIFY(!HostCards::check(HostCards::choice(*wireless, false, 0, {}), cards).has_value());
+        // The part with rights says the same, also to somebody who goes past the list.
+        for (const char *const address : {"0000:00:04.0", "0000:00:12.0", "0000:00:14.0", "0000:00:14.3", "0000:00:15.0", "0000:00:15.1"}) {
+            QCOMPARE(computer.judge(address).obstacle, Cards::Obstacle::Board);
+        }
+        QCOMPARE(computer.judge("0000:07:00.0").obstacle, Cards::Obstacle::None);
     }
 
     void screens()

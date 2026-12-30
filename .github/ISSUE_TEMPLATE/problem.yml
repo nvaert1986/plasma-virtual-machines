@@ -1,0 +1,85 @@
+name: Report a problem
+description: Something does not work, or a virtual machine does not start.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting. Everything here is public. **Read what you paste and take out what is private**, such as names, folders, addresses and serial numbers.
+        An answer may already be on the page [When something fails](https://github.com/nvaert1986/plasma-virtual-machines/blob/main/docs/manual/problems.md).
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happens?
+      description: What did you do, what happened, and what did you expect? Give the exact text of a message, or add a screenshot.
+    validations:
+      required: true
+  - type: dropdown
+    id: often
+    attributes:
+      label: How often?
+      options:
+        - Every time
+        - Sometimes
+        - Once
+    validations:
+      required: true
+  - type: textarea
+    id: computer
+    attributes:
+      label: Your computer
+      description: |
+        The output of these commands, in English:
+        ```
+        export LC_ALL=C.UTF-8 LANGUAGE=en
+        grep PRETTY_NAME /etc/os-release; echo $XDG_CURRENT_DESKTOP $XDG_SESSION_TYPE; uname -r
+        grep -m1 "model name" /proc/cpuinfo
+        plasma-vm version; plasma-vm doctor
+        ```
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: guest
+    attributes:
+      label: System in the virtual machine
+      description: Leave this and the next questions empty when the problem is not about one virtual machine.
+      placeholder: Microsoft Windows 11 25H2, or Debian 13
+  - type: dropdown
+    id: origin
+    attributes:
+      label: Where does this virtual machine come from?
+      options:
+        - Installed in this application
+        - Existing disk or virtual machine of virt-manager or QEMU
+        - Existing disk or virtual machine of VirtualBox
+        - Existing disk or virtual machine of VMware
+        - Existing disk or virtual machine of Microsoft Hyper-V
+        - Something else
+  - type: dropdown
+    id: elsewhere
+    attributes:
+      label: Does the same disk work in another program, such as virt-manager?
+      options:
+        - Not tried
+        - "Yes"
+        - "No"
+  - type: textarea
+    id: status
+    attributes:
+      label: State of the virtual machine
+      description: |
+        The output of `LC_ALL=C.UTF-8 LANGUAGE=en plasma-vm status <vm>`, after it went wrong. You can leave out the lines Name, Identity and Folder.
+      render: text
+  - type: textarea
+    id: changed
+    attributes:
+      label: What did you change or try?
+      description: Settings that differ from what the wizard chose, what you tried already, and since when it goes wrong, such as after an update.
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Before you send it
+      options:
+        - label: I read what I pasted and took out what is private.
+          required: true

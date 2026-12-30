@@ -186,7 +186,7 @@ QString problemText(const QString &word, const QString &title, const QString &de
     case Cards::Obstacle::OtherCard:
         return i18n("There is another card now where %1 was. Remove it from the virtual machine and choose the card again.", title);
     case Cards::Obstacle::Board:
-        return i18n("%1 is a part of the board of this computer.", title);
+        return i18n("%1 is built into the board of this computer, together with parts that it cannot do without.", title);
     case Cards::Obstacle::IsPart:
         return i18n("%1 is a part of the card %2. Choose that card, and give a part of it.", title, shortAddress(detail));
     case Cards::Obstacle::NoIommu:
@@ -224,10 +224,15 @@ QList<Card> read(const HostUse::Source &source)
 
     QList<Card> cards;
     for (const Cards::Function &function : functions) {
+        if (!function.partOf.empty() || Cards::isBoard(function)) {
+            continue;
+        }
+        // Beside a part of the board, each function is something of its own, such as the network and the sound of a laptop.
+        const bool isBesideBoard = isOfBoard(computer, function);
         const bool isFirst = std::ranges::none_of(cards, [&function](const Card &card) {
             return Cards::slotOf(card.address.toStdString()) == Cards::slotOf(function.address);
         });
-        if (!isFirst || !function.partOf.empty() || isOfBoard(computer, function)) {
+        if (!isFirst && !isBesideBoard) {
             continue;
         }
         Card card;
@@ -247,7 +252,7 @@ QList<Card> read(const HostUse::Source &source)
         card.problem = judged(computer.judge(function.address), title(card));
         QStringList interfaces;
         QSet<QString> groups;
-        for (const Cards::Function &one : computer.functionsOf(function.address)) {
+        for (const Cards::Function &one : isBesideBoard ? std::vector{function} : computer.functionsOf(function.address)) {
             card.sharesGroup = card.sharesGroup || groups.contains(text(one.group));
             groups.insert(text(one.group));
             card.functions.append(text(one.address).last(1).toInt());
@@ -309,9 +314,12 @@ std::optional<Missing> missing(const HostUse::Source &source)
 Result<Card> find(const QList<Card> &cards, const QString &text)
 {
     const QString address = text.count(u':') == 1 ? u"0000:"_s + text : text;
-    const auto found = std::ranges::find_if(cards, [&address](const Card &card) {
-        return address == card.address || (address.size() > 2 && address.first(address.size() - 2) == card.address.first(card.address.size() - 2));
-    });
+    auto found = std::ranges::find(cards, address, &Card::address);
+    if (found == cards.end()) {
+        found = std::ranges::find_if(cards, [&address](const Card &card) {
+            return address.size() > 2 && address.first(address.size() - 2) == card.address.first(card.address.size() - 2);
+        });
+    }
     if (found == cards.end()) {
         return fail(ErrorCode::NotFound, i18n("This computer has no card %1 that could be given.", text), {i18n("To see them: plasma-vm card list")});
     }

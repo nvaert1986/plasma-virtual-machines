@@ -59,5 +59,6 @@ hoeft te schrijven.
 **USB-apparaten** in het menu Virtuele machine geeft een apparaat nu aan de gast. Op de pagina USB-apparaten van de
 instellingen kiest u apparaten voor elke start.
 
-Uw computer kan het apparaat intussen niet gebruiken. Ontkoppel een stick eerst hier. Uw gebruiker heeft rechten op het apparaat
+Uw computer kan het apparaat intussen niet gebruiken. Dat geldt ook voor een programma dat het open heeft, zoals GnuPG met een
+beveiligingssleutel: dat raakt het apparaat kwijt. Ontkoppel een stick eerst hier. Uw gebruiker heeft rechten op het apparaat
 nodig, die de meeste bureaubladen alleen geven voor sticks, kaarten en telefoons; de melding zegt wat er ontbreekt.

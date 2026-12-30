@@ -41,7 +41,7 @@ enum class Obstacle : std::uint8_t {
     /// There is no card at the address, or another one than was chosen (CARD-4).
     NotThere,
     OtherCard,
-    /// A bridge, a memory controller and other parts of the board.
+    /// A bridge, a memory controller and other parts of the board, or a function beside one of those.
     Board,
     /// It is a part of another card, which is given as a part.
     IsPart,

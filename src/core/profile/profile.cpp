@@ -327,12 +327,12 @@ QString driverFolder(const OsEntry &os)
     return os.id.startsWith(u"win2k"_s) ? os.id.sliced(3).replace(u"r2"_s, u"R2"_s) : QString();
 }
 
-QList<DriverNote> driverNotes(const OsEntry &os, DiskBus disk, NicModel nic, bool driversCd)
+QList<DriverNote> driverNotes(const OsEntry &os, DiskBus disk, NicModel nic, bool driversCd, bool isInstalled)
 {
     if (const Appliance *appliance = Appliances::find(os.id)) {
         return {{false, appliance->note}};
     }
-    const bool virtioDisk = disk == DiskBus::VirtioBlk || disk == DiskBus::VirtioScsi;
+    const bool virtioDisk = !isInstalled && (disk == DiskBus::VirtioBlk || disk == DiskBus::VirtioScsi);
     const bool virtioNic = nic == NicModel::VirtioNet;
     if (os.family != OsFamily::Windows || (!virtioDisk && !virtioNic)) {
         return {};
@@ -380,6 +380,36 @@ QList<DriverNote> driverNotes(const OsEntry &os, DiskBus disk, NicModel nic, boo
         notes.append({false, i18n("The network works after virtio-win-guest-tools.exe on the CD with drivers was run in Microsoft Windows.")});
     }
     return notes;
+}
+
+void fitToInstalledDisk(HardwareProfile &profile, const std::optional<OsEntry> &os, std::optional<DiskBus> before)
+{
+    if (!before) {
+        if (os) {
+            profile.disk = hardware(*os, false).disk;
+        }
+        return;
+    }
+    if (!Hardware::diskBuses(profile.chipset).contains(*before)) {
+        // Only the older machine type has IDE, and only the newer one has SATA and NVMe.
+        Hardware::fitTo(profile, profile.chipset == Chipset::Q35 ? Chipset::I440fx : Chipset::Q35);
+    }
+    profile.disk = *before;
+}
+
+QString connectionNote(const std::optional<OsEntry> &os, DiskBus disk, std::optional<DiskBus> before)
+{
+    if (before) {
+        return *before == disk ? QString()
+                               : i18n("The disk had the connection %1 before. The system on it may not start with %2, because it can miss the driver.",
+                                      Hardware::label(*before),
+                                      Hardware::label(disk));
+    }
+    if (!os || os->family != OsFamily::Windows || disk == DiskBus::Sata || disk == DiskBus::Ide) {
+        return {};
+    }
+    return i18n("The system on the disk only starts with %1 when it has the driver already, so when the disk had this connection before.",
+                Hardware::label(disk));
 }
 
 DiskBus diskBusFor(const VmConfig &config)

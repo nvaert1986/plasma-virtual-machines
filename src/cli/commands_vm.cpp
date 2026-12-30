@@ -338,6 +338,10 @@ int runCreate(const Parsed &parsed)
         request.options.memoryMiB = resources.memoryMiB;
         request.options.hardware = Profiles::hardware(*os, request.driversIso.has_value());
     }
+    const bool isInstalled = parsed.isSet(u"image"_s) || parsed.isSet(u"import"_s);
+    if (isInstalled) {
+        Profiles::fitToInstalledDisk(request.options.hardware, os, {});
+    }
     if (const Status chosen = readHardware(parsed, request.options.hardware); !chosen) {
         return reportError(chosen.error());
     }
@@ -433,7 +437,8 @@ int runCreate(const Parsed &parsed)
               << u"\n"_s;
         const HardwareProfile &hardware = request.options.hardware;
         const QList<Profiles::DriverNote> notes =
-            request.answers ? QList<Profiles::DriverNote>() : Profiles::driverNotes(*os, hardware.disk, hardware.nic, request.driversIso.has_value());
+            request.answers ? QList<Profiles::DriverNote>()
+                            : Profiles::driverNotes(*os, hardware.disk, hardware.nic, request.driversIso.has_value(), isInstalled);
         for (const Profiles::DriverNote &note : notes) {
             out() << (note.isWarning ? i18n("Warning: %1", note.text) : i18n("Note: %1", note.text)) << u"\n"_s;
         }

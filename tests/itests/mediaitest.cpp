@@ -170,6 +170,9 @@ private Q_SLOTS:
     void upgradedVmKeepsItsHardware()
     {
         QFETCH(int, format);
+        // What a failure of the version before this one left, so that it does not fail all others.
+        (void)env.tool({u"stop"_s, u"old"_s, u"--force"_s});
+        (void)env.tool({u"delete"_s, u"old"_s, u"--yes"_s});
         QVERIFY2(created(u"old"_s), qPrintable(m_error));
         const QString path = VmStore::configPath(env.folderOf(u"old"_s));
         QJsonObject json = QJsonDocument::fromJson(*readFileLimited(path, MaxConfigBytes)).object();
@@ -209,6 +212,16 @@ private Q_SLOTS:
         removeFrom(u"cpu"_s, u"hypervFunctions"_s);
         for (const QString &key : {u"board"_s, u"chassis"_s, u"firmware"_s, u"texts"_s}) {
             removeFrom(u"smbios"_s, key);
+        }
+        // New since 0.13.0 and 0.14.0.
+        for (const QString &key : {u"cards"_s, u"memoryBlock"_s, u"smartcard"_s, u"spiceScreen"_s, u"vsock"_s}) {
+            json.remove(key);
+        }
+        for (const QString &key : {u"autoSnapshots"_s, u"pauseAtSleep"_s}) {
+            removeFrom(u"lifecycle"_s, key);
+        }
+        for (const QString &key : {u"acceleration"_s, u"renderCard"_s}) {
+            removeFrom(u"video"_s, key);
         }
         // Every VM of 0.6.0 has these, also when it does not use them.
         if (format < 8) {
